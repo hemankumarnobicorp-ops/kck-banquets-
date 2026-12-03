@@ -1,0 +1,9 @@
+# Normalise line endings so Windows and Netlify's Linux builders see identical files.
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.mp4 binary
+*.woff2 binary
