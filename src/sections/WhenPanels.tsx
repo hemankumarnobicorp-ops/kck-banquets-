@@ -30,7 +30,7 @@ export function WhenPanels() {
   });
 
   return (
-    <section ref={root} className="section when" data-theme="dark" aria-labelledby="when-title">
+    <section ref={root} className="section when" data-theme="light" aria-labelledby="when-title">
       <div className="container">
         <p className="eyebrow eyebrow--dark when__eyebrow" data-reveal="fade">
           <Sparkle size={12} still />

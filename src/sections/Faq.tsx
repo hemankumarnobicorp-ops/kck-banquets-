@@ -29,7 +29,7 @@ export function Faq() {
   const half = Math.ceil(faq.items.length / 2);
   const cols = [faq.items.slice(0, half), faq.items.slice(half)];
   return (
-    <section className="section faq" id="faq" data-theme="dark" aria-labelledby="faq-title">
+    <section className="section faq" id="faq" data-theme="light" data-tone="linen" aria-labelledby="faq-title">
       <div className="container">
         <SectionHeading eyebrow={faq.eyebrow} title={faq.heading} id="faq-title" />
         <div className="faq__grid" data-reveal="stagger">

@@ -185,7 +185,7 @@ export function Approach() {
   }, [step]);
 
   return (
-    <section ref={root} className="approach" id="approach" data-theme="dark" aria-labelledby="approach-title">
+    <section ref={root} className="approach" id="approach" data-theme="light" data-tone="mist" aria-labelledby="approach-title">
       <div className="approach__glow" aria-hidden="true">
         <span />
         <span />
@@ -270,7 +270,7 @@ export function Approach() {
       </div>
 
       <div className="approach__controls">
-        <button type="button" className="round-btn round-btn--dark" onClick={() => step(-1)} aria-label="Previous step">
+        <button type="button" className="round-btn" onClick={() => step(-1)} aria-label="Previous step">
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
         <div className="approach__count" aria-hidden="true">
@@ -281,7 +281,7 @@ export function Approach() {
             <span ref={bar} />
           </span>
         </div>
-        <button type="button" className="round-btn round-btn--dark" onClick={() => step(1)} aria-label="Next step">
+        <button type="button" className="round-btn" onClick={() => step(1)} aria-label="Next step">
           <ChevronRight size={20} aria-hidden="true" />
         </button>
       </div>

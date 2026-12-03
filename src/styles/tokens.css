@@ -1,38 +1,73 @@
 /* KCK Gourmet Catering design tokens: the one place to change colour, type and rhythm. */
 :root {
-  /* Palette: forest green base, antique brass metal, claret (green's complement) for action,
-     warm creams instead of white. Every text pairing below passes WCAG AA. */
-  --green-deep: #021e11; /* deepest bg, footer */
-  --green: #032d19; /* dark section bg: KCK forest green */
-  --green-soft: #0b3b24; /* panels and cards on dark */
-  --cream: #f1e7d4; /* light section bg (parchment) */
-  --ivory: #f5ecda; /* cream text on dark, never pure white (12.8:1 on green) */
-  --paper: #faf5eb; /* lightest cream: form panels and inputs on parchment */
-  --gold: #c9a35e; /* antique brass: hairlines, sparkles, numbers on dark (6.4:1 on green) */
-  --gold-soft: #a98b55; /* outlined strokes, muted ornaments */
-  --gold-ink: #765720; /* brass for TEXT on cream (5.4:1) */
-  --kandhari: #8c2a39; /* claret: primary CTA, complementary to the green */
-  --kandhari-deep: #6e1f2b;
-  --leaf: #3f5b3a; /* rare accent: banana-leaf green */
-  --whatsapp: #25603a; /* WhatsApp pill, darkened for AA with cream text */
+  /* Palette: dark ivory and parchment backgrounds, burgundy as the partner colour (dark bands,
+     buttons, accents), and champagne gold for every shine. Every text pairing passes WCAG AA.
+     Each colour also has an --rgb-* twin (space-separated channels) for see-through shades:
+     rgb(var(--rgb-gold) / 0.3). Change a colour here and the whole site follows. */
+  --cream: #ece1ce; /* main background: dark ivory */
+  --linen: #e2d3ba; /* alternate background: parchment */
+  --mist: #e8d9cb; /* rosé ivory: Approach and Gallery */
+  --paper: #f6efe2; /* cards and panels on ivory */
+  --surface: #f6efe2; /* solid card fill (FAQ, "When" panels) */
+  --wine-deep: #380b16; /* oxblood: footer, hero grade (14.5:1 with ivory) */
+  --wine: #5a1424; /* burgundy: dark bands and surfaces (11.4:1 with ivory) */
+  --wine-soft: #74203a; /* lighter burgundy for gradients and raised panels */
+  --ivory: #f4ebdc; /* text on burgundy */
+  --ivory-muted: #dcc6bc; /* secondary text on burgundy (8.2:1) */
+  --gold: #dabd84; /* champagne on burgundy: hairlines, numbers, sparkles (7.4:1) */
+  --gold-soft: #bb9c62; /* outlined strokes, muted ornaments */
+  --gold-ornament: #a3833f; /* gold line art drawn on ivory */
+  --gold-ink: #6f5524; /* gold for TEXT on ivory (4.8–6.1:1) */
+  --accent: #6e1c2e; /* burgundy accent: dots, progress lines, active marks */
+  --accent-ink: #6e1c2e; /* burgundy for small TEXT on ivory: labels, numbers (7.6–9.8:1) */
+  --kandhari: #6b1a2c; /* primary buttons: burgundy plaque with a champagne rim */
+  --kandhari-hi: #8a2a40; /* top of the button gradient */
+  --kandhari-deep: #4a0f1d; /* bottom of the button gradient */
+  --leaf: #4d5c39;
+  --whatsapp: #4d5c39; /* WhatsApp tile: the one green, it is WhatsApp's own colour (6.1:1) */
+  --placeholder: #6b5d5c; /* form placeholder text (5.5:1 on paper) */
 
-  /* Bronze picture-frame band (from the client's frame artwork) */
-  --bronze-hi: #8d4227;
-  --bronze: #843d2a;
-  --bronze-deep: #67302d;
+  --rgb-wine-deep: 56 11 22;
+  --rgb-wine: 90 20 36;
+  --rgb-wine-soft: 116 32 58;
+  --rgb-ivory: 244 235 220;
+  --rgb-paper: 246 239 226;
+  --rgb-gold: 218 189 132;
+  --rgb-accent: 110 28 46;
+  --rgb-blush: 222 180 170;
+  --rgb-cta: 107 26 44;
+  --rgb-cta-deep: 74 15 29;
+  --rgb-ink: 42 29 32;
+
+  /* Section gradients: layered light over the section colour (the colour itself can fade
+     between sections underneath). */
+  --grad-ivory:
+    radial-gradient(120% 65% at 50% -5%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(60% 50% at 0% 85%, rgb(var(--rgb-gold) / 0.16), transparent 70%),
+    radial-gradient(70% 55% at 100% 100%, rgb(var(--rgb-wine) / 0.07), transparent 70%);
+  --grad-wine:
+    radial-gradient(85% 75% at 12% 0%, rgb(var(--rgb-wine-soft) / 0.95), transparent 62%),
+    radial-gradient(65% 60% at 100% 100%, rgb(var(--rgb-gold) / 0.16), transparent 70%),
+    linear-gradient(180deg, rgb(var(--rgb-wine) / 0), rgb(var(--rgb-wine-deep) / 0.75));
+  /* Light champagne for surfaces that light up, such as a button's hover tile. */
+  --grad-champagne: linear-gradient(105deg, #efdfba 0%, #fff8ea 45%, #e6d0a0 100%);
+
+  /* Champagne shine: polished gold with pearl highlights. Used for frames, rims, hairlines and
+     the shimmer in gold script and numerals. */
   --frame-w: clamp(2px, 0.16vw, 3px);
-  /* Bronze with brushed-aluminium glints */
-  --metal-stops: #6a322d 0%, #8d4227 14%, #c39279 29%, #efe6dd 37%, #a8694b 46%, #843d2a 60%, #9c5236 74%, #e0d2c6 85%, #6a322d 100%;
+  --metal-stops: #9c7f45 0%, #c9ac72 14%, #e9d7a8 29%, #fff8e6 37%, #d4b97f 46%, #a88b52 60%, #c9ac72 74%, #f4e6c1 85%, #9c7f45 100%;
+  --sheen: linear-gradient(105deg, #8c7038 0%, #c4a465 22%, #f1deae 38%, #fffaf0 46%, #d9bf86 56%, #a98c4f 78%, #8c7038 100%);
+  /* Deeper champagne for shine on light backgrounds, so shiny words stay readable on ivory. */
+  --sheen-ink: linear-gradient(105deg, #5e4519 0%, #85692f 24%, #b39253 40%, #d6bb80 47%, #a3833f 56%, #6f5524 80%, #5e4519 100%);
   --radius-media: 6px; /* photo boxes: clean rectangles, barely softened */
 
-  --ink: #0e2418; /* body text on cream (13:1) */
-  --ink-muted: #43594b; /* secondary text on cream (6.2:1) */
-  --ivory-muted: #c4c8b3; /* sage-cream secondary text on dark (8.8:1) */
-  --line-dark: rgb(201 163 94 / 0.3);
-  --line-light: rgb(118 87 32 / 0.26);
+  --ink: #2a1d20; /* body text on ivory: warm near-black (11–14:1) */
+  --ink-muted: #5a4848; /* secondary text on ivory (5.8–7.5:1) */
+  --line-dark: rgb(var(--rgb-gold) / 0.32);
+  --line-light: rgb(111 85 36 / 0.24);
 
   /* Page background, tweened between sections by ScrollTrigger */
-  --page-bg: var(--green-deep);
+  --page-bg: var(--cream);
 
   /* Type */
   --font-display: 'Fraunces Variable', 'Playfair Display', Georgia, serif;

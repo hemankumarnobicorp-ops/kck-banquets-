@@ -192,13 +192,13 @@ export const gallery = {
   heading: 'Gallery',
   accent: 'moments we’ve hosted',
   images: [
-    { image: 'banquets-7', alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables', span: 'wide' },
-    { image: 'banquets-1', alt: 'A carved wooden doorway framed by banana plants, opening onto a long dining hall', span: 'tall' },
-    { image: 'banquets-post-6', alt: 'A floral wedding aisle lined with marigolds leading to a decorated stage', span: 'tall' },
-    { image: 'banquet-post-4', alt: 'A banquet hall with long tables, marigold garlands and yellow table runners', span: 'wide' },
-    { image: 'banquets-3', alt: 'An open-air terrace set with long dark tables beneath hanging flowers', span: 'tall' },
-    { image: 'banquets-post-5', alt: 'Brass lamps, rose petals and palm-leaf decorations arranged for a ceremony', span: 'square' },
-    { image: 'banquets-2', alt: 'A buffet counter laid with rows of serving bowls', span: 'square' },
+    { image: 'banquets-7', title: 'Canopy of Lights', alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables' },
+    { image: 'banquets-1', title: 'The Carved Doorway', alt: 'A carved wooden doorway framed by banana plants, opening onto a long dining hall' },
+    { image: 'banquets-post-6', title: 'Marigold Aisle', alt: 'A floral wedding aisle lined with marigolds leading to a decorated stage' },
+    { image: 'banquet-post-4', title: 'Garland Hall', alt: 'A banquet hall with long tables, marigold garlands and yellow table runners' },
+    { image: 'banquets-3', title: 'Terrace Table', alt: 'An open-air terrace set with long dark tables beneath hanging flowers' },
+    { image: 'banquets-post-5', title: 'Lamps & Petals', alt: 'Brass lamps, rose petals and palm-leaf decorations arranged for a ceremony' },
+    { image: 'banquets-2', title: 'The Buffet Line', alt: 'A buffet counter laid with rows of serving bowls' },
   ],
 };
 
