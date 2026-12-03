@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { nav, site } from '../content/content';
 import { useFocusTrap } from '../lib/hooks';
-import { gsap, lockScroll, prefersReducedMotion, scrollState, scrollToHash } from '../lib/motion';
+import { lockScroll, scrollToHash } from '../lib/motion';
 import { Picture } from './Picture';
 import { InstagramIcon } from './Icons';
 import { Sparkle } from './Ornaments';
@@ -23,24 +23,10 @@ function NavLink({ href, label, onNavigate }: { href: string; label: string; onN
   );
 }
 
+/** The KCK Gourmet Catering logo, centred at the top; links back to the top of the page. */
 function Medallion() {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  // Swings gently with scroll velocity, settles back to level.
-  useEffect(() => {
-    const el = ref.current?.querySelector<HTMLElement>('.medallion__disc');
-    if (!el || prefersReducedMotion()) return;
-    const rotTo = gsap.quickTo(el, 'rotation', { duration: 0.9, ease: 'power3.out' });
-    const tick = () => {
-      rotTo(gsap.utils.clamp(-7, 7, scrollState.velocity * 0.5));
-    };
-    gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
-  }, []);
-
   return (
     <a
-      ref={ref}
       href="#top"
       className="medallion"
       aria-label="KCK Gourmet Catering, back to top"
@@ -49,8 +35,8 @@ function Medallion() {
         scrollToHash('#top');
       }}
     >
-      <span className="medallion__disc">
-        <Picture name="kck-gourmet-catering-logo" alt="" sizes="(min-width: 1024px) 92px, 56px" priority />
+      <span className="medallion__logo">
+        <Picture name="kck-gourmet-catering-logo" alt="" sizes="(min-width: 1024px) 116px, 82px" priority />
       </span>
     </a>
   );

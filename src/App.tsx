@@ -16,7 +16,9 @@ import { Enquire } from './sections/Enquire';
 import { Footer } from './sections/Footer';
 import { MQ, ScrollTrigger, SplitText, destroyLenis, gsap, initLenis } from './lib/motion';
 
-const THEME_BG = { dark: '#032d19', light: '#f1e7d4' } as const;
+// Section backgrounds the page fades between; keep in step with tokens.css.
+const THEME_BG = { dark: '#5a1424', light: '#ece1ce', linen: '#e2d3ba', mist: '#e8d9cb' } as const;
+type Tone = keyof typeof THEME_BG;
 
 /**
  * Page-wide scroll choreography driven by data attributes:
@@ -27,7 +29,7 @@ const THEME_BG = { dark: '#032d19', light: '#f1e7d4' } as const;
  *  data-reveal="stagger" direct children fade in one after another
  *  data-parallax         image drifts inside its mask (~0.88× scroll speed)
  *  [data-kolam]          SVG strokes draw on scroll
- *  section[data-theme]   page background eases between forest green and cream
+ *  section[data-theme]   page background eases between ivory, parchment, rosé and burgundy (data-tone)
  * Reduced motion: opacity fades only; no masks, parallax, pinning or marquees.
  */
 function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
@@ -131,7 +133,7 @@ function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
 
       // Background colour eases between sections.
       q<HTMLElement>('main [data-theme], footer[data-theme]').forEach((sec) => {
-        const color = THEME_BG[(sec.dataset.theme as 'dark' | 'light') ?? 'dark'];
+        const color = THEME_BG[((sec.dataset.tone ?? sec.dataset.theme) as Tone) ?? 'light'];
         ScrollTrigger.create({
           trigger: sec,
           start: 'top 55%',

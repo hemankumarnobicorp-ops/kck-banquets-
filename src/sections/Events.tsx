@@ -20,7 +20,7 @@ export function Events() {
   const { openEnquiry } = useEnquiry();
 
   return (
-    <section className="section events" id="events" data-theme="light" aria-labelledby="events-title">
+    <section className="section events" id="events" data-theme="light" data-tone="linen" aria-labelledby="events-title">
       <div className="container">
         <SectionHeading eyebrow={events.eyebrow} title={events.heading} id="events-title" className="events__heading" />
         <p className="events__hint" data-reveal="fade">

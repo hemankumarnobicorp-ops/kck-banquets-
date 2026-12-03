@@ -37,7 +37,7 @@ export default function GalleryLightbox({ index, onClose }: { index: number; onC
       animation={reduced ? { fade: 0, swipe: 0 } : { fade: 400, swipe: 450 }}
       controller={{ closeOnBackdropClick: true }}
       labels={{ Previous: 'Previous photo', Next: 'Next photo', Close: 'Close gallery' }}
-      styles={{ container: { backgroundColor: 'rgb(1 20 10 / 0.96)' } }}
+      styles={{ container: { backgroundColor: 'rgb(var(--rgb-wine-deep) / 0.96)' } }}
       className="kck-lightbox"
     />
   );
