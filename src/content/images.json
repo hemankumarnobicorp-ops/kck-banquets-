@@ -1,0 +1,403 @@
+{
+  "award-1": {
+    "width": 1600,
+    "height": 1066,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "award-2": {
+    "width": 1080,
+    "height": 1037,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "award-3": {
+    "width": 533,
+    "height": 674,
+    "kind": "photo",
+    "widths": [
+      480,
+      533
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "award-4": {
+    "width": 1600,
+    "height": 1068,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "award-5": {
+    "width": 800,
+    "height": 1000,
+    "kind": "photo",
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquet-hero": {
+    "width": 1366,
+    "height": 768,
+    "kind": "photo",
+    "widths": [
+      640,
+      1024,
+      1366
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquet-post-4": {
+    "width": 2181,
+    "height": 1636,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600,
+      2000
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-1": {
+    "width": 768,
+    "height": 1024,
+    "kind": "photo",
+    "widths": [
+      480,
+      768
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-2": {
+    "width": 768,
+    "height": 1024,
+    "kind": "photo",
+    "widths": [
+      480,
+      768
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-3": {
+    "width": 768,
+    "height": 1024,
+    "kind": "photo",
+    "widths": [
+      480,
+      768
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-7": {
+    "width": 4032,
+    "height": 3024,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600,
+      2000
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-post-5": {
+    "width": 1080,
+    "height": 1350,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "banquets-post-6": {
+    "width": 1080,
+    "height": 1350,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "bridal-showers": {
+    "width": 171,
+    "height": 171,
+    "kind": "art",
+    "widths": [
+      171
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "chef": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "conde-nast-traveller": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "corporate-parties": {
+    "width": 213,
+    "height": 213,
+    "kind": "art",
+    "widths": [
+      213
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "epicurean-guild-award": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "hospitality-award": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "housewarming-parties": {
+    "width": 198,
+    "height": 201,
+    "kind": "art",
+    "widths": [
+      198
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "kck-gourmet-catering-logo": {
+    "width": 1694,
+    "height": 2000,
+    "kind": "art",
+    "widths": [
+      160,
+      320
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "kck-logo": {
+    "width": 517,
+    "height": 291,
+    "kind": "art",
+    "widths": [
+      260,
+      517
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "ndtv-award": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "restaurant-award": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
+  "step-consultation": {
+    "width": 1600,
+    "height": 1067,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "step-live": {
+    "width": 1600,
+    "height": 1067,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "step-menu": {
+    "width": 1600,
+    "height": 1067,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "step-service": {
+    "width": 1600,
+    "height": 1067,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "times-food-nightlife": {
+    "width": 584,
+    "height": 333,
+    "kind": "mask",
+    "widths": [
+      360
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  }
+}

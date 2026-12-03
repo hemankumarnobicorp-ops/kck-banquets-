@@ -1,0 +1,62 @@
+import { events, serviceGroups } from '../content/content';
+import { useEnquiry } from '../components/EnquiryContext';
+import { Picture } from '../components/Picture';
+import { SectionHeading } from '../components/SectionHeading';
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
+
+/** Map a card tag to the enquiry select value ("Group::Option"). */
+function serviceValue(group: string, tag: string) {
+  const g = serviceGroups.find((x) => x.group === group);
+  const option = g?.options.find((o) => norm(o) === norm(tag)) ?? tag;
+  return `${group}::${option}`;
+}
+
+/**
+ * Desktop: three tall arch-topped cards; hovering or focusing one widens it and staggers its tags in.
+ * Mobile: a swipeable snap carousel with tags always visible.
+ */
+export function Events() {
+  const { openEnquiry } = useEnquiry();
+
+  return (
+    <section className="section events" id="events" data-theme="light" aria-labelledby="events-title">
+      <div className="container">
+        <SectionHeading eyebrow={events.eyebrow} title={events.heading} id="events-title" className="events__heading" />
+        <p className="events__hint" data-reveal="fade">
+          Choose an occasion to start an enquiry for it.
+        </p>
+      </div>
+      <ul className="events__grid" data-reveal="stagger">
+        {events.cards.map((card) => (
+          <li className="event-card" key={card.title}>
+            <div className="event-card__media">
+              <Picture name={card.image} alt={card.alt} sizes="(min-width: 1024px) 50vw, 85vw" />
+            </div>
+            <div className="event-card__shade" aria-hidden="true" />
+            <div className="event-card__body">
+              <span className="event-card__emblem" aria-hidden="true">
+                <Picture name={card.icon} alt="" sizes="56px" />
+              </span>
+              <h3 className="event-card__title">{card.title}</h3>
+              <ul className="event-card__tags" aria-label={`${card.title} occasions`}>
+                {card.tags.map((t, j) => (
+                  <li key={t} style={{ '--j': j } as React.CSSProperties}>
+                    <button
+                      type="button"
+                      className="tag"
+                      onClick={() => openEnquiry(serviceValue(card.title, t))}
+                      aria-label={`Enquire about ${t}`}
+                    >
+                      {t}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
