@@ -1106,42 +1106,194 @@ html.motion-ok main > .hero {
   object-fit: cover;
 }
 
-/* ---------- When panels ---------- */
-.when__list {
+/* ---------- When: hanging wall display ----------
+   A dowel hung from a nail by twine, with the cards hanging below in a chain. JS swings .hang
+   (from the nail) and each .hang__node (from the card above); everything here is the still pose. */
+.when__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
+  justify-items: center;
 }
-.when__panel {
+/* Window light falling across the wall. */
+.when__light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 28%,
+    rgb(255 255 255 / 0.34) 36%,
+    transparent 44%,
+    transparent 50%,
+    rgb(255 255 255 / 0.26) 58%,
+    transparent 66%
+  );
+  -webkit-mask: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  mask: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+.hang {
+  --w: min(720px, 100%);
+  --cord-x: 12%;
+  --twine-h: clamp(54px, 8vw, 80px);
+  position: relative;
+  width: var(--w);
+  padding-top: var(--twine-h); /* room for the twine triangle above the rod */
+  margin-top: clamp(1rem, 3vw, 2rem);
+  transform-origin: 50% 0; /* swings from the nail */
+  will-change: transform;
+}
+/* Centred exactly on the triangle's apex (top centre of .hang), so the twine meets under its head. */
+.hang__nail {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 35% 35%, #f6ead0, #b0904f 55%, #5e4519);
+  box-shadow: -2px 3px 3px rgb(0 0 0 / 0.3);
+}
+/* Spans the rod exactly (20px past the cards on each side), so x = 50 is the true centre. */
+.hang__twine {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  right: -20px;
+  width: calc(100% + 40px);
+  max-width: none; /* the global reset caps svg at 100%, which would pull the apex off centre */
+  height: var(--twine-h);
+  overflow: visible;
+  filter: drop-shadow(-5px 6px 3px rgb(var(--rgb-wine-deep) / 0.18));
+}
+.hang__twine path {
+  fill: none;
+  stroke: #a3825a;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hang__rod {
+  position: relative;
+  z-index: 2;
+  height: 14px;
+  margin-inline: -20px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, rgb(120 80 40 / 0.06) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #f2dab2 0%, #d6aa76 35%, #b78855 70%, #8f6438 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    -12px 14px 14px -8px rgb(var(--rgb-wine-deep) / 0.35);
+}
+/* One card plus everything below it; its cords hang from the card (or rod) above. */
+.hang__node {
+  position: relative;
+  padding-top: 26px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.hang__node::before,
+.hang__node::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -4px;
+  width: 1.5px;
+  height: 40px;
+  background: linear-gradient(#b39364, #8a6a42);
+  box-shadow: -3px 4px 3px rgb(var(--rgb-wine-deep) / 0.15);
+}
+.hang__node::before {
+  left: var(--cord-x);
+}
+.hang__node::after {
+  right: var(--cord-x);
+}
+.hang-card {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 2rem;
-  align-items: center;
-  background: var(--surface); /* solid, so it stays right while the page colour fades between sections */
+  gap: 1rem;
+  padding: 22px 22px 26px;
+  border-radius: 4px;
+  color: var(--ink);
+  /* Paper card casting its shadow down-left onto the wall (light comes from the upper right). */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    -18px 22px 30px -14px rgb(var(--rgb-wine-deep) / 0.38);
 }
-.when__arch {
-  width: min(100%, 300px);
-  justify-self: center;
+.hang-card--champagne {
+  background: linear-gradient(160deg, #e8d6b2, #d6bd92);
 }
-.when__text {
+.hang-card--rose {
+  background: linear-gradient(160deg, #e4c3b8, #d0a89c);
+}
+.hang-card--taupe {
+  background: linear-gradient(160deg, #d6c6b0, #bfab93);
+}
+/* Punched holes with brass rings; the wall shows through. */
+.hang-card__hole {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow:
+    0 0 0 2px #b8955a,
+    inset 1px 1px 2px rgb(0 0 0 / 0.4);
+}
+.hang-card__hole--tl,
+.hang-card__hole--bl {
+  left: calc(var(--cord-x) - 3.75px);
+}
+.hang-card__hole--tr,
+.hang-card__hole--br {
+  right: calc(var(--cord-x) - 3.75px);
+}
+.hang-card__hole--tl,
+.hang-card__hole--tr {
+  top: 8px;
+}
+.hang-card__hole--bl,
+.hang-card__hole--br {
+  bottom: 8px;
+}
+.hang-card__photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
+}
+.hang-card__photo picture,
+.hang-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hang-card .when__text {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.2vw, 3.75rem);
-  font-weight: 340;
-  line-height: 1.12;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 360;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 .when__word {
   will-change: opacity;
 }
-@media (min-width: 900px) {
-  .when__panel {
-    grid-template-columns: minmax(200px, 0.75fr) 2fr;
-    gap: clamp(2.5rem, 5vw, 5rem);
-  }
-  .when__panel--flip {
-    grid-template-columns: 2fr minmax(200px, 0.75fr);
-  }
-  .when__panel--flip .when__arch {
-    order: 2;
+@media (min-width: 768px) {
+  .hang-card {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 26px 30px 30px 26px;
   }
 }
 
@@ -1847,7 +1999,7 @@ html.motion-ok main > .hero {
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9); /* solid, see .when__panel */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
   transition:
     background-color 0.5s,
     border-color 0.5s;
