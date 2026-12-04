@@ -242,6 +242,19 @@
       "png"
     ]
   },
+  "enquire-phone": {
+    "width": 282,
+    "height": 1164,
+    "kind": "art",
+    "widths": [
+      141,
+      282
+    ],
+    "formats": [
+      "webp",
+      "png"
+    ]
+  },
   "epicurean-guild-award": {
     "width": 584,
     "height": 333,

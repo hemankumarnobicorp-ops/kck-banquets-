@@ -2160,10 +2160,133 @@ html.motion-ok main > .hero {
     grid-template-columns: 0.85fr 1.15fr;
     align-items: start;
   }
-  .enquire__intro {
-    position: sticky;
-    top: 130px;
+}
+
+/* The enquiry wall: warm ivory plaster lit by soft window light, over burgundy panelling with a
+   champagne chair rail. The red telephone hangs from the top edge. */
+.enquire[data-theme] {
+  --phone-h: clamp(300px, 44svh, 420px);
+  --dado: clamp(220px, 26%, 400px); /* height of the panelling */
+  --panel: clamp(180px, 22vw, 280px); /* width of one wall panel */
+  overflow: clip; /* the phone waits above the section until it drops in */
+  background-color: var(--paper);
+  background-image:
+    /* a soft ceiling shadow where the cord comes down */
+    linear-gradient(180deg, rgb(var(--rgb-ink) / 0.14), transparent 90px),
+    /* window light falling across the plaster */
+    linear-gradient(116deg, transparent 18%, rgb(255 252 244 / 0.7) 27%, transparent 37%, transparent 46%, rgb(255 252 244 / 0.5) 54%, transparent 63%),
+    /* warm glow behind the phone, cooler shade towards the far corner */
+    radial-gradient(55% 45% at 22% 18%, rgb(var(--rgb-gold) / 0.2), transparent 70%),
+    radial-gradient(70% 60% at 100% 70%, rgb(var(--rgb-wine) / 0.09), transparent 70%),
+    /* plaster grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f1e7d6, #e6d6be);
+  background-size: 100% 90px, 100% 100%, 100% 100%, 100% 100%, 240px 240px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+}
+@media (min-width: 700px) {
+  .enquire[data-theme] {
+    --phone-h: clamp(360px, 56svh, 560px);
   }
+}
+/* Burgundy panelling along the bottom of the wall: raised panels between stiles, a dark skirting. */
+.enquire[data-theme]::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: var(--dado);
+  pointer-events: none;
+  opacity: 1; /* this replaces the light sections' paper grain, which the wall draws itself */
+  mix-blend-mode: normal;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.32), transparent 22px),
+    linear-gradient(0deg, var(--wine-deep) 0 26px, rgb(0 0 0 / 0.35) 26px 28px, transparent 28px),
+    repeating-linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.28) 0 2px,
+      rgb(var(--rgb-gold) / 0.32) 2px 3px,
+      transparent 3px 34px,
+      rgb(var(--rgb-gold) / 0.24) 34px 35px,
+      transparent 35px calc(var(--panel) - 35px),
+      rgb(0 0 0 / 0.3) calc(var(--panel) - 35px) calc(var(--panel) - 34px),
+      transparent calc(var(--panel) - 34px) var(--panel)
+    ),
+    radial-gradient(60% 120% at 30% 0%, rgb(var(--rgb-wine-soft) / 0.8), transparent 70%),
+    linear-gradient(180deg, var(--wine), var(--wine-deep));
+}
+/* The champagne chair rail on top of the panelling. */
+.enquire[data-theme]::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--dado);
+  height: 12px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--metal-stops));
+  box-shadow: 0 6px 10px -4px rgb(var(--rgb-wine-deep) / 0.45);
+}
+.enquire__grid {
+  position: relative;
+  z-index: 1;
+}
+.enquire__intro {
+  position: relative;
+  padding-top: max(0px, calc(var(--phone-h) - var(--section-y) + 1.75rem));
+}
+/* The words sit on an ivory card pinned to the wall, so they stay readable over the leaf shadows. */
+.enquire__note {
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgb(var(--rgb-gold) / 0.45);
+  border-radius: var(--radius-media);
+  background: rgb(var(--rgb-paper) / 0.95);
+  box-shadow: 14px 22px 34px -22px rgb(74 52 38 / 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.phone {
+  position: absolute;
+  z-index: 2;
+  top: calc(-1 * var(--section-y));
+  left: 50%;
+  width: calc(var(--phone-h) * 0.2423);
+  translate: calc(-100% * 0.4262) 0; /* the cord's top sits on the centre line */
+  pointer-events: none;
+}
+.phone__swing {
+  position: relative;
+  transform-origin: 42.62% 0;
+  will-change: transform;
+}
+.phone__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* its shadow falls on the wall to the lower right, like the leaves' */
+  filter: drop-shadow(14px 22px 12px rgb(74 52 38 / 0.32));
+}
+.phone__cord {
+  /* straight run of cord above the coil, only seen while the cord stretches to catch the fall */
+  position: absolute;
+  bottom: 99%;
+  left: 42.62%;
+  width: 2px;
+  height: 100vh;
+  translate: -50% 0;
+  background: #5c1018;
+}
+.phone__grip {
+  /* the handset itself: drag or swipe it to swing */
+  position: absolute;
+  inset: 34% -12% -4%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.phone.is-held .phone__grip {
+  cursor: grabbing;
 }
 
 /* ---------- Form ---------- */
@@ -2707,7 +2830,7 @@ html.menu-open .dock {
 
 
 .enquire__intro .display-2 {
-  font-size: clamp(2.6rem, 5.2vw, 5.25rem);
+  font-size: clamp(2.4rem, 3.6vw, 4.5rem);
 }
 
 /* ---------- Centred section headings ---------- */
@@ -2917,6 +3040,7 @@ body {
   }
   .btn--link,
   .hero__strip,
+  .enquire__note,
   .hero__video-toggle {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
