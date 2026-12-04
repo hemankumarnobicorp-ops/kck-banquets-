@@ -40,6 +40,7 @@ const config = {
   'ndtv-award': { kind: 'mask', widths: [360], trim: true },
   'restaurant-award': { kind: 'mask', widths: [360], trim: true },
   'times-food-nightlife': { kind: 'mask', widths: [360], trim: true },
+  'enquire-phone': { kind: 'art', widths: [141, 282] },
 };
 
 fs.mkdirSync(OUT, { recursive: true });
