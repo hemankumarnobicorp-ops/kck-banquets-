@@ -1,11 +1,9 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { Draggable } from 'gsap/Draggable';
-import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 gsap.defaults({ ease: 'expo.out', duration: 1 });
 
 /** Media-query conditions shared by every gsap.matchMedia() block. */
@@ -79,4 +77,4 @@ export function scrollToHash(hash: string) {
   history.replaceState(null, '', hash === '#top' ? location.pathname : hash);
 }
 
-export { gsap, ScrollTrigger, SplitText, Draggable };
+export { gsap, ScrollTrigger, SplitText };
