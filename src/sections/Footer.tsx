@@ -4,7 +4,6 @@ import { footer, nav, site } from '../content/content';
 import { useGsap } from '../lib/hooks';
 import { MQ, gsap, scrollToHash } from '../lib/motion';
 import { Picture } from '../components/Picture';
-import { BrandMark } from '../components/BrandMark';
 import { InstagramIcon } from '../components/Icons';
 import { SparkleRule } from '../components/Ornaments';
 
@@ -32,7 +31,6 @@ export function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <BrandMark className="footer__logo" bare />
             <Picture name="kck-logo" alt="Kappa Chakka Kandhari" sizes="180px" className="footer__parent" />
             <p>An extension of the celebrated culinary legacy of Kappa Chakka Kandhari.</p>
           </div>

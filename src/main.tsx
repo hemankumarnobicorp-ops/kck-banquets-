@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/inter';
-import '@fontsource/pinyon-script/400.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource/marcellus/400.css';
+import '@fontsource-variable/jost/wght.css';
 import './styles/tokens.css';
 import './styles/main.css';
 import App from './App';

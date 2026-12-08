@@ -6,7 +6,6 @@ import { lockScroll } from '../lib/motion';
 import { EnquiryForm } from './EnquiryForm';
 import { WhatsAppIcon } from './Icons';
 import { Sparkle } from './Ornaments';
-import { BrandMark } from './BrandMark';
 
 /**
  * Floating contact dock, bottom-right: one frosted-glass bar with a metal rim holding
@@ -66,7 +65,6 @@ export function QuickEnquiry({ open, preset, onClose }: { open: boolean; preset?
         <button type="button" className="slideover__close" onClick={close} aria-label="Close quick enquiry">
           <X size={22} aria-hidden="true" />
         </button>
-        <BrandMark />
         <p className="eyebrow eyebrow--dark">
           <Sparkle size={12} still />
           <span>Quick enquiry</span>

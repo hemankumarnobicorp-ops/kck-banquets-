@@ -6,7 +6,6 @@ import { lockScroll, scrollToHash } from '../lib/motion';
 import { Picture } from './Picture';
 import { InstagramIcon } from './Icons';
 import { Sparkle } from './Ornaments';
-import { BrandMark } from './BrandMark';
 
 function NavLink({ href, label, onNavigate }: { href: string; label: string; onNavigate?: () => void }) {
   return (
@@ -45,20 +44,11 @@ function Medallion() {
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 80);
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 240);
-        last = y;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 80);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -80,7 +70,7 @@ export function Header() {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`}>
+      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
         <nav className="header__inner" aria-label="Primary">
           <ul className="header__links header__links--left">
             {nav.left.map((l) => (
@@ -126,7 +116,6 @@ export function Header() {
           <span />
           <span />
         </button>
-        <BrandMark className="menu__mark" bare />
         <ul className="menu__links">
           {all.map((l, i) => (
             <li key={l.href} style={{ '--i': i } as React.CSSProperties}>

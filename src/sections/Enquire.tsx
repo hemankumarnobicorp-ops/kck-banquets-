@@ -4,7 +4,6 @@ import { EnquiryForm } from '../components/EnquiryForm';
 import { WhatsAppIcon } from '../components/Icons';
 import { Frame, Sparkle } from '../components/Ornaments';
 import { HangingPhone } from '../components/HangingPhone';
-import { BrandMark } from '../components/BrandMark';
 
 export function Enquire() {
   return (
@@ -13,7 +12,6 @@ export function Enquire() {
         <div className="enquire__intro">
           <HangingPhone />
           <div className="enquire__note">
-            <BrandMark />
             <p className="eyebrow eyebrow--light" data-reveal="fade">
               <Sparkle size={12} still />
               <span>{enquiry.eyebrow}</span>
