@@ -70,9 +70,10 @@
   --page-bg: var(--cream);
 
   /* Type */
-  --font-display: 'Fraunces Variable', 'Playfair Display', Georgia, serif;
-  --font-script: 'Pinyon Script', 'Great Vibes', cursive;
-  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-script: var(--font-display); /* gold accents: the display face in italic */
+  --font-label: 'Marcellus', 'Trajan Pro', Georgia, serif; /* menu, labels, buttons; echoes the logo */
+  --font-body: 'Jost Variable', Jost, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --fs-h1: clamp(3.5rem, 11vw, 10rem);
   --fs-h2: clamp(2.6rem, 6.2vw, 5.75rem);

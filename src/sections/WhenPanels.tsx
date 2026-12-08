@@ -4,7 +4,6 @@ import { useGsap } from '../lib/hooks';
 import { MQ, SplitText, gsap, prefersReducedMotion } from '../lib/motion';
 import { Picture } from '../components/Picture';
 import { Sparkle } from '../components/Ornaments';
-import { BrandMark } from '../components/BrandMark';
 
 /*
  * "The KCK way" as a hanging wall display: a wooden dowel hung from a nail by a twine loop, with
@@ -128,7 +127,6 @@ export function WhenPanels() {
     <section ref={root} className="section when" data-theme="light" aria-labelledby="when-title">
       <div className="when__light" aria-hidden="true" />
       <div className="container when__inner">
-        <BrandMark />
         <p className="eyebrow when__eyebrow" data-reveal="fade">
           <Sparkle size={12} still />
           <span id="when-title">{whenPanels.eyebrow}</span>
