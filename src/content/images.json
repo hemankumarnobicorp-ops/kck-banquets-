@@ -297,7 +297,8 @@
     "kind": "art",
     "widths": [
       160,
-      320
+      320,
+      800
     ],
     "formats": [
       "webp",

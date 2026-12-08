@@ -4,6 +4,7 @@ import { approach } from '../content/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { Sparkle } from '../components/Ornaments';
 import { Picture } from '../components/Picture';
+import { BrandMark } from '../components/BrandMark';
 
 const icons = { consult: MessagesSquare, menu: NotebookPen, live: Flame, service: ConciergeBell };
 
@@ -187,6 +188,7 @@ export function Approach() {
       </div>
 
       <div className="container approach__head">
+        <BrandMark />
         <p className="eyebrow eyebrow--dark" data-reveal="fade">
           <Sparkle size={12} still />
           <span>{approach.eyebrow}</span>

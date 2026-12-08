@@ -6,6 +6,7 @@ import { lockScroll, scrollToHash } from '../lib/motion';
 import { Picture } from './Picture';
 import { InstagramIcon } from './Icons';
 import { Sparkle } from './Ornaments';
+import { BrandMark } from './BrandMark';
 
 function NavLink({ href, label, onNavigate }: { href: string; label: string; onNavigate?: () => void }) {
   return (
@@ -125,6 +126,7 @@ export function Header() {
           <span />
           <span />
         </button>
+        <BrandMark className="menu__mark" />
         <ul className="menu__links">
           {all.map((l, i) => (
             <li key={l.href} style={{ '--i': i } as React.CSSProperties}>
