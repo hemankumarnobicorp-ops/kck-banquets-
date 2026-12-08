@@ -15,7 +15,7 @@ import { SectionHeading } from '../components/SectionHeading';
  */
 const photos = awards.photos;
 const N = photos.length;
-const INTERVAL = 2.2; // seconds each photo stays in front
+const INTERVAL = 1.7; // seconds each photo stays in front
 const wrap = (n: number) => ((n % N) + N) % N;
 
 /** Resting pose for a print at depth d (0 = front). Percentages are of the print's own size. */
