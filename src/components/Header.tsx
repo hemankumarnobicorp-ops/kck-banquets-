@@ -126,7 +126,7 @@ export function Header() {
           <span />
           <span />
         </button>
-        <BrandMark className="menu__mark" />
+        <BrandMark className="menu__mark" bare />
         <ul className="menu__links">
           {all.map((l, i) => (
             <li key={l.href} style={{ '--i': i } as React.CSSProperties}>
