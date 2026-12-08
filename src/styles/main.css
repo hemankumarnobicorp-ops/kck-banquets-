@@ -1750,7 +1750,7 @@ html.motion-ok main > .hero {
   align-items: center;
   height: 100svh;
   min-height: 560px;
-  padding: clamp(8.25rem, 18svh, 9.5rem) var(--gutter) clamp(1.5rem, 4svh, 2.5rem); /* clears the header */
+  padding: clamp(10rem, 21svh, 10.75rem) var(--gutter) clamp(1.5rem, 4svh, 2.5rem); /* clears the header */
   overflow: hidden;
   overflow: clip;
   isolation: isolate; /* card z-indexes stay inside, below the header and contact dock */
@@ -3152,8 +3152,6 @@ label {
   font-weight: 400;
 }
 .nav-link {
-  font-size: clamp(0.9rem, 1.15vw, 1.125rem);
-  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .eyebrow {
@@ -3166,11 +3164,6 @@ label {
 }
 .wordmark {
   font-weight: 300;
-}
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .nav-link {
-    letter-spacing: 0.06em;
-  }
 }
 /* Headline on two lines: "Celebrate your" then the gold "special moment". */
 .hero__title-lead {
@@ -3186,15 +3179,198 @@ label {
   }
 }
 
-/* ---------- Scrolled header logo ----------
-   The bar is tall enough to hold a larger logo on its own burgundy, with no separate backing. */
-.header.is-scrolled {
-  --logo-h: 82px;
-  --medallion-v: 92px;
+/* ---------- Rich type ----------
+   Heavier headlines poured in colour: burgundy lacquer on ivory, champagne foil on dark, gold foil
+   for the italic accents. The gradient sits on each split line (a parent's gradient would not follow
+   the lines while they animate), and on the heading itself when it is not split. */
+:root {
+  --lacquer: linear-gradient(100deg, #3c0a15 0%, #6e1c2e 34%, #96384c 50%, #6e1c2e 66%, #3c0a15 100%);
+  --champagne-foil: linear-gradient(100deg, #d9bd85 0%, #f7e9c6 32%, #fffaf0 50%, #efdcae 68%, #d2b377 100%);
+}
+.display-2,
+.hero__title {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.hero__title-tail {
+  font-weight: 500;
+  color: var(--ivory);
+}
+.display-2:not(:has(.split-line)),
+.display-2 .split-line,
+.hero__title-lead:not(:has(.split-line)),
+.hero__title-lead .split-line {
+  background: var(--champagne-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme='light'] .display-2:not(:has(.split-line)),
+[data-theme='light'] .display-2 .split-line {
+  background-image: var(--lacquer);
+}
+.display-2 .script-accent,
+.hero__title-lead .script-accent,
+.hero__title-lead .script-accent .split-line {
+  font-weight: 600;
+  background: var(--sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme='light'] .display-2 .script-accent {
+  background-image: var(--sheen-ink);
+}
+/* a gold rule with a diamond under each section heading */
+.section-heading--center .display-2::after {
+  content: '';
+  display: block;
+  width: 150px;
+  height: 11px;
+  margin: 0.9rem auto 0;
+  background:
+    conic-gradient(from 0deg, var(--gold-ornament) 0 0) center / 7px 7px no-repeat,
+    linear-gradient(90deg, transparent, var(--gold-ornament)) left center / 62px 1px no-repeat,
+    linear-gradient(270deg, transparent, var(--gold-ornament)) right center / 62px 1px no-repeat;
+}
+.eyebrow {
+  font-size: 0.8125rem;
+}
+[data-theme='light'] .eyebrow {
+  color: var(--gold-ink);
+}
+.glass-card__title,
+.faq-card__q,
+.gallery__title,
+.recognition__name,
+.about__quote blockquote p {
+  font-weight: 600;
+}
+.glass-card__title,
+.faq-card__q,
+.gallery__title {
+  color: var(--accent-ink);
+}
+.nav-link {
+  color: #f3e3bd;
+}
+
+/* Room for descenders and italic overhang: gradient lettering is only painted inside its own box,
+   and the reveal masks clip to theirs. Padding grows both; matching negative margins keep the layout. */
+.split-line-mask,
+.display-2 .split-line,
+.hero__title .split-line {
+  padding: 0.22em 0.14em;
+  margin: -0.22em -0.14em;
+}
+.display-2:not(:has(.split-line)),
+.hero__title-lead:not(:has(.split-line)) {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.display-2 .script-accent,
+.hero__title-lead .script-accent {
+  padding: 0.22em 0.14em;
+  margin-inline: -0.14em;
+}
+.display-2 .script-accent {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hero__title-lead .script-accent,
+.gallery__heading .script-accent {
+  margin-block: -0.22em;
+}
+.band__word {
+  padding: 0.18em 0.12em;
+  margin-block: -0.18em;
+  line-height: 1.15;
+}
+
+/* ---------- Scrolled header ----------
+   One burgundy glass bar: the page blurs behind it, a light catch runs along the top and a gold
+   hairline along the bottom. The logo is the largest thing in it; the menu stays quiet beside it.
+   --header-h is shared with the gallery so its title always clears the bar. */
+:root {
+  --header-h: 92px;
 }
 @media (min-width: 1024px) {
-  .header.is-scrolled {
-    --logo-h: 104px;
-    --medallion-v: 116px;
+  :root {
+    --header-h: 112px;
+  }
+}
+.header.is-scrolled {
+  --medallion-v: var(--header-h);
+  --logo-h: calc(var(--header-h) - 16px);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 50%),
+    rgb(var(--rgb-wine) / 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom-color: rgb(var(--rgb-gold) / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 14px 30px -20px rgb(var(--rgb-wine-deep) / 0.8);
+}
+.is-scrolled .medallion__logo img {
+  filter: none;
+}
+.nav-link {
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Gallery fits one screen ----------
+   Bar, a one-line title, the hall name, then the stack sized to what is left; nothing overlaps. */
+.gallery__sticky {
+  padding-top: calc(var(--header-h) + 1rem);
+  padding-bottom: 1rem;
+}
+.gallery__heading .display-2::after {
+  display: none;
+}
+.gallery__caption {
+  margin-top: 0.5rem;
+}
+.gallery__deck {
+  --card-w: min(74vw, calc((100svh - var(--header-h) - 260px) * 1.02));
+  flex-shrink: 0;
+}
+@media (min-width: 900px) {
+  .gallery__heading .display-2 {
+    font-size: clamp(2.2rem, 3.4vw, 3.25rem);
+  }
+  .gallery__deck {
+    --card-w: min(640px, 48vw, calc((100svh - var(--header-h) - 250px) * 1.02));
+  }
+}
+/* Gallery title at the same size as every other section heading. */
+.gallery__heading .display-2,
+.gallery__heading .script-accent {
+  font-size: var(--fs-h2);
+}
+.gallery__heading .display-2 .script-accent {
+  font-size: 1em;
+}
+.gallery__deck {
+  --card-w: min(74vw, calc((100svh - var(--header-h) - 300px) * 1.02));
+}
+@media (min-width: 900px) {
+  .gallery__heading .display-2 {
+    font-size: var(--fs-h2);
+  }
+  .gallery__deck {
+    --card-w: min(600px, 44vw, calc((100svh - var(--header-h) - 330px) * 1.02));
+  }
+}
+.gallery__heading .display-2 .script-accent {
+  font-size: 0.72em;
+}
+.gallery__heading .display-2 {
+  line-height: 0.95;
+}
+@media (min-width: 900px) {
+  .gallery__deck {
+    --card-w: max(340px, min(600px, 44vw, calc((100svh - var(--header-h) - 270px) * 1.02)));
   }
 }
