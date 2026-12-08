@@ -3,6 +3,7 @@ import { gallery } from '../content/content';
 import { Picture } from '../components/Picture';
 import { SectionHeading } from '../components/SectionHeading';
 import { getLenis, gsap, prefersReducedMotion } from '../lib/motion';
+import { BrandMark } from '../components/BrandMark';
 
 const GalleryLightbox = lazy(() => import('../components/GalleryLightbox'));
 
@@ -143,6 +144,7 @@ export function Gallery() {
   return (
     <section ref={root} className="gallery" id="gallery" data-theme="light" data-tone="mist" aria-labelledby="gallery-title" style={{ '--count': N } as React.CSSProperties}>
       <div className="gallery__sticky">
+        <BrandMark className="gallery__mark" />
         <SectionHeading title={gallery.heading} accent={gallery.accent} id="gallery-title" className="gallery__heading" />
 
         <p className="gallery__caption">

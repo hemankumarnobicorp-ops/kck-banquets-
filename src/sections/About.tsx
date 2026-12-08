@@ -1,5 +1,6 @@
 import { about } from '../content/content';
 import { ArchImage, KolamDivider, Frame, Sparkle } from '../components/Ornaments';
+import { BrandMark } from '../components/BrandMark';
 
 export function About() {
   return (
@@ -16,6 +17,7 @@ export function About() {
           <Sparkle size={28} className="about__spark" />
         </div>
         <div className="about__copy">
+          <BrandMark />
           <p className="eyebrow eyebrow--light" data-reveal="fade">
             <Sparkle size={12} still />
             <span>{about.eyebrow}</span>

@@ -1,4 +1,5 @@
 import { Sparkle } from './Ornaments';
+import { BrandMark } from './BrandMark';
 
 type Props = {
   eyebrow?: string;
@@ -14,6 +15,7 @@ type Props = {
 export function SectionHeading({ eyebrow, title, accent, align = 'center', id, className = '', as: Tag = 'h2' }: Props) {
   return (
     <div className={`section-heading section-heading--${align} ${className}`}>
+      {eyebrow && <BrandMark />}
       {eyebrow && (
         <p className="eyebrow" data-reveal="fade">
           <Sparkle size={12} still />

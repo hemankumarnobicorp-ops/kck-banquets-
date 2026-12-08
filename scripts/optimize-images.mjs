@@ -30,7 +30,7 @@ const config = {
   'step-live': { kind: 'photo', widths: [480, 800, 1200] },
   'step-service': { kind: 'photo', widths: [480, 800, 1200] },
   'kck-logo': { kind: 'art', widths: [260, 517] },
-  'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320], trim: true },
+  'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320, 800], trim: true },
   'bridal-showers': { kind: 'art', widths: [171] },
   'corporate-parties': { kind: 'art', widths: [213] },
   'housewarming-parties': { kind: 'art', widths: [198] },

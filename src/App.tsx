@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header';
+import { LogoIntro } from './components/LogoIntro';
 import { ScrollProgress } from './components/ScrollProgress';
 import { FloatingActions, QuickEnquiry } from './components/QuickEnquiry';
 import { EnquiryContext } from './components/EnquiryContext';
@@ -193,6 +194,7 @@ export default function App() {
 
   return (
     <EnquiryContext.Provider value={ctx}>
+      <LogoIntro />
       <ScrollProgress />
       <Header />
       <main id="main" ref={main} tabIndex={-1}>
