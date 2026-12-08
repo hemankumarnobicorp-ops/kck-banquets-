@@ -129,17 +129,15 @@ export function Hero() {
       // Entrance: the headline rises line by line as soon as the page opens.
       mm.add(MQ.motion, () => {
         const media = el.querySelector('.hero__media');
-        const intro = el.querySelector('.hero__intro');
         const actions = el.querySelectorAll('.hero__actions > *, .hero__scroll, .hero__strip, .hero__video-toggle');
         const split = SplitText.create(el.querySelectorAll('.hero__title-line'), { type: 'lines', mask: 'lines', linesClass: 'split-line' });
 
         gsap.set(media, { scale: 1.15 });
         gsap.set(split.lines, { yPercent: 110 });
-        gsap.set([intro, ...actions], { autoAlpha: 0, y: 24 });
+        gsap.set(actions, { autoAlpha: 0, y: 24 });
 
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
         tl.to(media, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
-          .to(intro, { autoAlpha: 1, y: 0, duration: 1.1 }, 0.25)
           .to(split.lines, { yPercent: 0, duration: 1.3, stagger: 0.09 }, 0.35)
           .to(actions, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.95);
 
@@ -172,7 +170,6 @@ export function Hero() {
       <HeroVideo hero={root} />
 
       <div className="hero__content container">
-        <p className="hero__intro">{hero.intro}</p>
         <h1 id="hero-title" className="hero__title">
           <span className="hero__title-line hero__title-lead">
             {hero.headline.lead} <span className="script-accent">{hero.headline.accent}</span>

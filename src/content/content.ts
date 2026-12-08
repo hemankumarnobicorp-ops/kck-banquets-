@@ -39,7 +39,6 @@ export const nav = {
 
 export const hero = {
   // connective
-  intro: 'Lamps glow, banana leaves are laid, and the aroma of coconut and curry leaf drifts across the hall.',
   // KCK headline. `accent` renders in the script face; `tail` is set smaller inside the same H1.
   headline: {
     lead: 'Celebrate your',

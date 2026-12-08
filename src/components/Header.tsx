@@ -37,7 +37,7 @@ function Medallion() {
       }}
     >
       <span className="medallion__logo">
-        <Picture name="kck-gourmet-catering-logo" alt="" sizes="(min-width: 1024px) 116px, 82px" priority />
+        <Picture name="kck-gourmet-catering-logo" alt="" sizes="(min-width: 1024px) 160px, 102px" priority />
       </span>
     </a>
   );
