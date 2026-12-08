@@ -171,11 +171,11 @@ export const awards = {
   eyebrow: 'Recognition',
   heading: 'Awards & Accolades',
   photos: [
+    { image: 'award-5', alt: 'A Kappa Chakka Kandhari founder holding an award against a red backdrop' },
     { image: 'award-1', alt: 'The KCK team receiving a Hospitality Horizon Epicurean award on stage' },
     { image: 'award-2', alt: 'The Kappa Chakka Kandhari kitchen team celebrating with their awards' },
     { image: 'award-3', alt: 'A Best Chef award plaque held up to the camera' },
     { image: 'award-4', alt: 'Kappa Chakka Kandhari, Chennai, accepting the Best Regional Indian Premium Dining Restaurant award' },
-    { image: 'award-5', alt: 'A Kappa Chakka Kandhari founder holding an award against a red backdrop' },
   ],
   recognitions: [
     { name: 'Condé Nast Traveller', logo: 'conde-nast-traveller' },

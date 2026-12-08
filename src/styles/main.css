@@ -1591,18 +1591,6 @@ html.motion-ok main > .hero {
   inset: 0;
   background: linear-gradient(210deg, rgb(var(--rgb-wine-deep) / 0.6) 0%, transparent 40%);
 }
-.glass-card__num {
-  position: absolute;
-  z-index: 1;
-  top: 0.6rem;
-  right: 0.9rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 4vw, 3.75rem);
-  font-weight: 300;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--gold);
-}
 /* Text sits on a darker frosted panel so it reads clearly over any glow. */
 .glass-card__body {
   flex: none;
@@ -1647,36 +1635,6 @@ html.motion-ok main > .hero {
   justify-content: center;
   gap: 1.25rem;
   margin-top: clamp(0.5rem, 2vw, 1.5rem);
-}
-.approach__count {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  min-width: 7rem;
-}
-.approach__count-num {
-  font-family: var(--font-display);
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-}
-.approach__count-num b {
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--gold-ink);
-}
-.approach__bar {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: var(--line-light);
-}
-.approach__bar span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
 }
 
 /* ---------- Awards ---------- */
@@ -1765,27 +1723,26 @@ html.motion-ok main > .hero {
   justify-content: center;
   gap: 1.25rem;
 }
-.awards__count {
-  min-width: 4.5em;
-  text-align: center;
-}
+/* The recognition badges run in an endless horizontal loop, fading out at both edges. */
 .recognitions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
   margin-top: clamp(3rem, 6vw, 5rem);
-  list-style: none;
-  border: 1px solid var(--line-light);
-  background: var(--line-light);
-  border-radius: var(--radius-card);
-  overflow: hidden;
+  padding-block: 0.5rem 2.25rem; /* room for the hover lift and its shadow */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.recognitions .marquee__group {
+  align-items: stretch;
 }
 .recognition {
   display: grid;
   justify-items: center;
   align-content: start;
   gap: 1rem;
+  width: max(220px, calc(100vw / 6 - 16px)); /* one set always fills the screen, so no gap shows */
+  margin-inline: 8px;
   padding: 2rem 1rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-card);
   background: var(--cream);
   text-align: center;
 }
@@ -1801,16 +1758,6 @@ html.motion-ok main > .hero {
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--ink-muted);
-}
-@media (min-width: 768px) {
-  .recognitions {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (min-width: 1280px) {
-  .recognitions {
-    grid-template-columns: repeat(6, 1fr);
-  }
 }
 
 /* ---------- Gallery: the scroll deck ----------
@@ -1850,12 +1797,6 @@ html.motion-ok main > .hero {
   display: grid;
   gap: 0.3rem;
   margin-top: clamp(0.75rem, 2svh, 1.25rem);
-}
-.gallery__count {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  color: var(--gold-ink);
 }
 .gallery__title {
   font-family: var(--font-display);
@@ -2040,7 +1981,7 @@ html.motion-ok main > .hero {
 }
 .faq-card__heading button {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1.1rem;
   width: 100%;
@@ -2048,12 +1989,6 @@ html.motion-ok main > .hero {
   padding: 1.25rem 1.25rem 1.25rem 1.5rem;
   text-align: left;
   border-radius: var(--radius-card);
-}
-.faq-card__num {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--accent-ink);
-  font-variant-numeric: tabular-nums;
 }
 .faq-card__q {
   font-family: var(--font-display);
@@ -2107,7 +2042,6 @@ html.motion-ok main > .hero {
 }
 @media (min-width: 640px) {
   .faq-card__panel p {
-    padding-left: 4.15rem;
     padding-right: 4rem;
   }
 }
@@ -3054,7 +2988,6 @@ body {
    Gold words, numerals and rules are polished champagne (never the green). A slow highlight glides
    through the script words; it stays still for visitors who prefer reduced motion. */
 .script-accent,
-.approach__count-num b,
 .wordmark__fill {
   background: var(--sheen);
   background-size: 250% 100%;
@@ -3063,8 +2996,7 @@ body {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-[data-theme='light'] .script-accent,
-.approach__count-num b {
+[data-theme='light'] .script-accent {
   background-image: var(--sheen-ink);
 }
 .eyebrow::before,

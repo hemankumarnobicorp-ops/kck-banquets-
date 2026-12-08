@@ -18,10 +18,9 @@ const steps = approach.steps;
 const COPIES = 2; // the four steps repeat so both sides of the curve are always filled
 const cards = Array.from({ length: COPIES }, (_, copy) => steps.map((s, i) => ({ s, i, copy }))).flat();
 const N = cards.length;
-const INTERVAL = 4.5; // seconds each step stays at the front
-const CARDS_PER_PX = 1 / 360; // page scroll moves the row 1:1 with your pace: one card per 360px
+const INTERVAL = 3; // seconds each step stays at the front
+const CARDS_PER_PX = 1 / 270; // page scroll moves the row with your pace: one card per 270px
 const SETTLE_AFTER = 0.22; // seconds of no scrolling before the nearest card glides to the front
-const pad = (n: number) => String(n).padStart(2, '0');
 /** Signed distance (in cards) from the front position, wrapped into [-N/2, N/2). */
 const rel = (k: number, pos: number) => ((((k - pos + N / 2) % N) + N) % N) - N / 2;
 
@@ -29,10 +28,8 @@ export function Approach() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cardEls = useRef<(HTMLElement | null)[]>([]);
-  const bar = useRef<HTMLSpanElement>(null);
   // Row position in cards = pos (tweened by autoplay, buttons, swipe) + scroll (follows the page).
   const state = useRef({ pos: 0, scroll: 0, elapsed: 0, hover: false, focus: false, visible: false });
-  const [front, setFront] = useState(0);
   const [announce, setAnnounce] = useState('');
 
   const goTo = useCallback((target: number, manual = false) => {
@@ -41,7 +38,7 @@ export function Approach() {
     // Fold any scroll offset into pos so the tween starts from where the row actually is.
     st.pos += st.scroll;
     st.scroll = 0;
-    gsap.to(st, { pos: target, duration: prefersReducedMotion() ? 0 : 1.15, ease: 'power3.inOut', overwrite: true });
+    gsap.to(st, { pos: target, duration: prefersReducedMotion() ? 0 : 0.8, ease: 'power3.inOut', overwrite: true });
     if (manual) {
       const s = steps[((Math.round(target) % steps.length) + steps.length) % steps.length];
       setAnnounce(`Step ${steps.indexOf(s) + 1} of ${steps.length}: ${s.title}`);
@@ -90,8 +87,6 @@ export function Approach() {
       });
       // Mark the front card only once the search above has finished.
       cardEls.current.forEach((card, k) => card?.classList.toggle('is-front', k === best));
-      const f = best % steps.length;
-      setFront((prev) => (prev === f ? prev : f));
     };
 
     measure();
@@ -137,7 +132,6 @@ export function Approach() {
         st.elapsed += dt / 1000;
         if (st.elapsed >= INTERVAL) goTo(Math.round(st.pos + st.scroll) + 1);
       }
-      if (bar.current) bar.current.style.transform = `scaleX(${reduce ? 1 : Math.min(st.elapsed / INTERVAL, 1).toFixed(4)})`;
       layout();
     };
     gsap.ticker.add(tick);
@@ -251,9 +245,6 @@ export function Approach() {
             >
               <div className="glass-card__media">
                 <Picture name={s.image} alt={s.imageAlt} sizes="(min-width: 900px) 330px, 70vw" />
-                <span className="glass-card__num" aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
               </div>
               <div className="glass-card__body">
                 <div className="glass-card__row">
@@ -273,14 +264,6 @@ export function Approach() {
         <button type="button" className="round-btn" onClick={() => step(-1)} aria-label="Previous step">
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
-        <div className="approach__count" aria-hidden="true">
-          <span className="approach__count-num">
-            <b>{pad(front + 1)}</b> / {pad(steps.length)}
-          </span>
-          <span className="approach__bar">
-            <span ref={bar} />
-          </span>
-        </div>
         <button type="button" className="round-btn" onClick={() => step(1)} aria-label="Next step">
           <ChevronRight size={20} aria-hidden="true" />
         </button>

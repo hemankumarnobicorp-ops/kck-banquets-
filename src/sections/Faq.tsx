@@ -2,16 +2,13 @@ import { useId, useState } from 'react';
 import { faq } from '../content/content';
 import { SectionHeading } from '../components/SectionHeading';
 
-function FaqCard({ n, q, a }: { n: number; q: string; a: string }) {
+function FaqCard({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <li className={`faq-card ${open ? 'is-open' : ''}`}>
       <h3 className="faq-card__heading">
         <button type="button" id={`${id}-q`} aria-expanded={open} aria-controls={`${id}-a`} onClick={() => setOpen((o) => !o)}>
-          <span className="faq-card__num" aria-hidden="true">
-            {String(n).padStart(2, '0')}
-          </span>
           <span className="faq-card__q">{q}</span>
           <span className="faq-card__icon" aria-hidden="true" />
         </button>
@@ -34,11 +31,11 @@ export function Faq() {
         <SectionHeading eyebrow={faq.eyebrow} title={faq.heading} id="faq-title" />
         <div className="faq__grid" data-reveal="stagger">
           {cols.map((col, c) => (
-            <ol key={c} className="faq__col" start={c * half + 1}>
-              {col.map((it, i) => (
-                <FaqCard key={it.q} n={c * half + i + 1} q={it.q} a={it.a} />
+            <ul key={c} className="faq__col">
+              {col.map((it) => (
+                <FaqCard key={it.q} q={it.q} a={it.a} />
               ))}
-            </ol>
+            </ul>
           ))}
         </div>
       </div>

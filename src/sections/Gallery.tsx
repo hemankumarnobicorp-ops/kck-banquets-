@@ -16,7 +16,6 @@ const GalleryLightbox = lazy(() => import('../components/GalleryLightbox'));
 const photos = gallery.images;
 const N = photos.length;
 const SETTLE_AFTER = 0.18; // seconds of no scrolling before the deck settles on the nearest card
-const pad = (n: number) => String(n).padStart(2, '0');
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 export function Gallery() {
@@ -147,9 +146,6 @@ export function Gallery() {
         <SectionHeading title={gallery.heading} accent={gallery.accent} id="gallery-title" className="gallery__heading" />
 
         <p className="gallery__caption">
-          <span className="gallery__count">
-            {pad(front + 1)} / {pad(N)}
-          </span>
           <span className="gallery__title">{current.title}</span>
         </p>
 
