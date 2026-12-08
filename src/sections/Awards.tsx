@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { awards } from '../content/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { Picture } from '../components/Picture';
+import { Marquee } from '../components/Marquee';
 import { SectionHeading } from '../components/SectionHeading';
 
 /*
@@ -14,8 +15,7 @@ import { SectionHeading } from '../components/SectionHeading';
  */
 const photos = awards.photos;
 const N = photos.length;
-const INTERVAL = 3.2; // seconds each photo stays in front
-const pad = (n: number) => String(n).padStart(2, '0');
+const INTERVAL = 2.2; // seconds each photo stays in front
 const wrap = (n: number) => ((n % N) + N) % N;
 
 /** Resting pose for a print at depth d (0 = front). Percentages are of the print's own size. */
@@ -49,13 +49,13 @@ export function Awards() {
       gsap
         .timeline({ onComplete: () => void (s.busy = false) })
         .set(leaving, { zIndex: 20 })
-        .to(leaving, { xPercent: (dx / len) * 120, yPercent: (dy / len) * 120, x: 0, y: 0, rotation: dx < 0 ? -32 : 24, duration: 0.5, ease: 'power2.in' })
+        .to(leaving, { xPercent: (dx / len) * 120, yPercent: (dy / len) * 120, x: 0, y: 0, rotation: dx < 0 ? -32 : 24, duration: 0.36, ease: 'power2.in' })
         .set(leaving, { zIndex: z(N - 1) })
-        .to(leaving, { ...pose(N - 1), duration: 0.65, ease: 'power3.out' });
+        .to(leaving, { ...pose(N - 1), duration: 0.45, ease: 'power3.out' });
       cards.current.forEach((c, i) => {
         if (!c || c === leaving) return;
         gsap.set(c, { zIndex: z(depthOf(i)) });
-        gsap.to(c, { ...pose(depthOf(i)), duration: 0.75, delay: 0.14, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(c, { ...pose(depthOf(i)), duration: 0.55, delay: 0.1, ease: 'power3.out', overwrite: 'auto' });
       });
     }
     setFront(s.front);
@@ -77,14 +77,14 @@ export function Awards() {
       gsap
         .timeline({ onComplete: () => void (s.busy = false) })
         .set(coming, { zIndex: 0 })
-        .to(coming, { xPercent: -110, yPercent: 50, rotation: -30, scale: 1, duration: 0.45, ease: 'power2.in' })
+        .to(coming, { xPercent: -110, yPercent: 50, rotation: -30, scale: 1, duration: 0.32, ease: 'power2.in' })
         .set(coming, { zIndex: 20 })
-        .to(coming, { ...pose(0), duration: 0.65, ease: 'power3.out' })
+        .to(coming, { ...pose(0), duration: 0.45, ease: 'power3.out' })
         .set(coming, { zIndex: z(0) });
       cards.current.forEach((c, i) => {
         if (!c || c === coming) return;
         gsap.set(c, { zIndex: z(depthOf(i)) });
-        gsap.to(c, { ...pose(depthOf(i)), duration: 0.75, delay: 0.1, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(c, { ...pose(depthOf(i)), duration: 0.55, delay: 0.07, ease: 'power3.out', overwrite: 'auto' });
       });
     }
     setFront(s.front);
@@ -219,9 +219,6 @@ export function Awards() {
         <button type="button" className="round-btn" onClick={prev} aria-label="Previous award photo">
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
-        <span className="approach__count-num awards__count" aria-hidden="true">
-          <b>{pad(front + 1)}</b> / {pad(N)}
-        </span>
         <button type="button" className="round-btn" onClick={() => next(true)} aria-label="Next award photo">
           <ChevronRight size={20} aria-hidden="true" />
         </button>
@@ -230,16 +227,14 @@ export function Awards() {
         {announce}
       </p>
 
-      <div className="container">
-        <ul className="recognitions" data-reveal="stagger" aria-label="Recognitions">
-          {awards.recognitions.map((r) => (
-            <li className="recognition" key={r.logo}>
-              <span className="logo-mask logo-mask--ink" style={{ '--mask': `url(/images/${r.logo}-360.png)` } as React.CSSProperties} aria-hidden="true" />
-              <span className="recognition__name">{r.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Marquee className="recognitions" duration={22} velocity={false} label="Recognitions">
+        {awards.recognitions.map((r) => (
+          <div className="recognition" key={r.logo}>
+            <span className="logo-mask logo-mask--ink" style={{ '--mask': `url(/images/${r.logo}-360.png)` } as React.CSSProperties} aria-hidden="true" />
+            <span className="recognition__name">{r.name}</span>
+          </div>
+        ))}
+      </Marquee>
     </section>
   );
 }
