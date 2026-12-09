@@ -1,7 +1,7 @@
 /**
  * KCK Gourmet Catering: all site copy lives here so it can be edited in one place.
- * Copy marked "KCK" is taken from the current site. Copy marked "connective"
- * is short linking text written in the KCK voice; it states no new facts.
+ * Home page copy is the client-approved text (Dec 2026). Awards, gallery titles and contact
+ * details come from the current site.
  */
 
 export const site = {
@@ -28,7 +28,7 @@ export const nav = {
   left: [
     { label: 'About', href: '#about' },
     { label: 'Events', href: '#events' },
-    { label: 'Our Approach', href: '#approach' },
+    { label: 'Services', href: '#approach' },
   ],
   right: [
     { label: 'Awards', href: '#awards' },
@@ -38,132 +38,133 @@ export const nav = {
 };
 
 export const hero = {
-  // connective
-  // KCK headline. `accent` renders in the script face; `tail` is set smaller inside the same H1.
+  // `accent` renders in the gold italic on its own line; `tail` is set smaller inside the same H1.
   headline: {
-    lead: 'Celebrate your',
-    accent: 'special moment',
-    tail: 'with the comforting flavours of our beloved recipes',
+    lead: 'When life gives you guests,',
+    accent: 'give them a feast.',
+    tail: 'Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   },
-  plain: 'Celebrate your special moment with the comforting flavours of our beloved recipes',
+  plain:
+    'When life gives you guests, give them a feast. Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
   secondaryCta: { label: 'Explore spaces', href: '#gallery' },
 };
 
 export const about = {
   eyebrow: 'About us',
-  heading: 'KCK Gourmet Catering',
+  heading: 'A little about us',
   paragraphs: [
-    'KCK Gourmet Catering is an extension of the celebrated culinary legacy of Kappa Chakka Kandhari, designed to host unforgettable gatherings with authenticity and elegance.',
-    'From close-knit celebrations to grand occasions, our banquet spaces combine earthy aesthetics, traditional warmth, and contemporary comfort. Paired with thoughtfully curated, customizable menus — from Kerala-inspired signatures to multi-cuisine selections — every event becomes a wholesome, sensory experience.',
+    'Kappa Chakka Kandhari has always celebrated the food, flavours and traditions of Kerala. Taking that passion beyond our restaurant, KCK Banquets brings exceptional catering experiences to celebrations of every scale.',
+    'With decades of culinary experience and the expertise of Chef Reji Mathew, we bring together thoughtfully curated menus, authentic flavours and attentive hospitality. Every detail is considered, so you can focus on what matters most — celebrating with your people.',
   ],
-  quote: 'At KCK Gourmet Catering, we don’t just host events — we craft moments rooted in culture, flavour, and heartfelt hospitality.',
-  imageAlt: 'A KCK chef standing beside a long banquet table set beneath the trees',
+  imageAlt: 'Chef Reji Mathew standing beside a long banquet table set beneath the trees',
 };
 
-// KCK (from the About quote): "Moments rooted in culture ✦ Flavour ✦ Heartfelt hospitality ✦". Words with filled: true render in solid gold.
+// Phrases from the approved copy. Words with filled: true render in solid gold.
 export const marquee = {
-  rowA: [{ text: 'Moments rooted in' }, { text: 'culture', filled: true }],
-  rowB: [{ text: 'Flavour', filled: true }, { text: 'Heartfelt hospitality' }],
-};
-
-export const whenPanels = {
-  eyebrow: 'The KCK way',
-  panels: [
-    {
-      text: 'When a celebrated culinary legacy — Kappa Chakka Kandhari — opens its doors to your celebrations…',
-      image: 'banquets-1',
-      alt: 'A carved wooden doorway framed by banana plants and a chandelier, opening onto a long dining hall',
-    },
-    {
-      text: 'When Kerala-inspired signatures meet multi-cuisine selections…',
-      image: 'banquets-2',
-      alt: 'A banquet buffet laid with rows of serving bowls and brass vessels',
-    },
-    {
-      text: 'When earthy aesthetics, traditional warmth and contemporary comfort share one hall…',
-      image: 'banquet-post-4',
-      alt: 'A banquet hall with long tables, marigold garlands and yellow table runners',
-    },
-  ],
-  // TODO (client): when real figures are confirmed, add count-up stats here, e.g.
-  // { value: ___, label: 'celebrations hosted' }, { value: ___, label: 'happy guests' }.
-  // Do not ship placeholder numbers.
-  stats: [] as { value: number; suffix?: string; label: string }[],
+  rowA: [{ text: 'One team. Every occasion.' }, { text: 'A feast to remember', filled: true }],
+  rowB: [{ text: 'Rooted in Kerala', filled: true }, { text: 'Made to be shared' }],
 };
 
 export type ServiceGroup = { group: string; options: string[] };
 
 export const events = {
-  eyebrow: 'Events',
-  heading: 'Designed to suit every kind of gathering', // KCK
+  eyebrow: 'Occasions',
+  heading: 'Every reason to get together.',
+  intro: 'From personal milestones to large-scale corporate gatherings, we make every occasion worth celebrating.',
+  closing: 'One team. Every occasion. A feast to remember.',
   cards: [
     {
       title: 'Weddings',
       icon: 'bridal-showers',
       image: 'banquets-post-6',
       alt: 'A floral wedding aisle lined with marigolds and greenery leading to a decorated stage',
-      tags: ['Engagement', 'Sangeet', 'Haldi', 'Mehendi', 'Wedding', 'Reception'],
+      tags: ['Weddings & Receptions', 'Engagements & Anniversaries'],
     },
     {
       title: 'Corporate Events',
       icon: 'corporate-parties',
       image: 'banquets-7',
       alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables',
-      tags: ['Office Parties', 'Dealer Meets', 'Annual General Meetings (AGMs)'],
+      tags: ['Corporate Events & Conferences', 'Business Meetings & Office Celebrations'],
     },
     {
-      title: 'Private Parties',
+      title: 'Celebrations',
       icon: 'housewarming-parties',
       image: 'banquets-post-5',
       alt: 'Brass lamps, rose petals and fanned palm-leaf decorations set out for a celebration',
-      tags: ['Housewarming', 'Birthdays', 'Baby Showers'],
+      tags: ['Birthdays & Family Gatherings', 'Housewarming Celebrations', 'Festive Gatherings & Special Occasions'],
     },
   ],
 };
 
-/** Every option in the enquiry select (KCK form values; Private Parties includes the two extra options from the current form). */
-export const serviceGroups: ServiceGroup[] = [
-  { group: 'Weddings', options: ['Engagement', 'Sangeet', 'Haldi', 'Mehendi', 'Wedding', 'Reception'] },
-  { group: 'Corporate Events', options: ['Office Parties', 'Dealer Meets', "Annual General Meetings (AGM's)"] },
-  { group: 'Private Parties', options: ['Housewarming', 'Birthdays', 'Baby Showers', 'Anniversaries', 'Celebration Parties'] },
-];
+/** Every option in the enquiry select, grouped as on the occasion cards. */
+export const serviceGroups: ServiceGroup[] = events.cards.map((c) => ({ group: c.title, options: c.tags }));
 
+export const cuisines = {
+  eyebrow: 'Cuisines',
+  heading: 'A world of flavours.',
+  accent: 'One KCK experience.',
+  body: 'From the soulful flavours of Kerala to a wide range of culinary traditions, our menus are thoughtfully curated to suit your occasion, preferences and guests.',
+  // TODO (client): the list of cuisines follows once confirmed.
+};
+
+// "More than just catering": the services carousel (section id stays #approach).
+// TODO (client): match these service descriptions against the facilities KCK Banquets actually provides.
 export const approach = {
-  eyebrow: 'Our approach',
-  heading: 'A Seamless Approach',
+  eyebrow: 'Our services',
+  heading: 'More than just catering.',
   intro:
-    'From the initial discussion to the final plating, we handle everything with precision and care. Our end-to-end catering services ensure that your event runs smoothly while offering a rich culinary experience.',
+    'Every celebration deserves more than a meal. We bring the food, presentation and service together to create a complete dining experience.',
   steps: [
     {
-      title: 'Consultation',
-      body: 'We understand your preferences and event needs.',
-      icon: 'consult',
-      image: 'step-consultation',
-      imageAlt: 'Planning notes and menus spread across a dressed table during a consultation',
+      title: 'Live Food Counters',
+      body: 'Freshly prepared experiences that bring the excitement to your event.',
+      icon: 'live',
+      image: 'step-live',
+      imageAlt: 'Chefs cooking over a flaming pan at a live food counter',
     },
     {
-      title: 'Custom Menu Planning',
-      body: 'We curate dishes that align with your vision and exceed expectations.',
+      title: 'Curated Buffets',
+      body: 'Beautifully presented spreads designed around your occasion.',
+      icon: 'buffet',
+      image: 'banquets-2',
+      imageAlt: 'A buffet counter laid with rows of serving bowls and brass vessels',
+    },
+    {
+      title: 'Customised Menus',
+      body: 'Menus tailored to your preferences and guests.',
       icon: 'menu',
       image: 'step-menu',
       imageAlt: 'A chef finishing a plated dish with fresh greens',
     },
     {
-      title: 'On-site Setup & Live Stations',
-      body: 'An engaging culinary experience.',
-      icon: 'live',
-      image: 'step-live',
-      imageAlt: 'Chefs cooking over a flaming pan at a live food station',
+      title: 'On-site Catering',
+      body: 'Professional food and service arrangements at your chosen venue.',
+      icon: 'onsite',
+      image: 'banquets-3',
+      imageAlt: 'An open-air terrace set with long tables beneath hanging flowers',
     },
     {
-      title: 'Impeccable Service',
-      body: 'Trained staff ensure a flawless and memorable experience.',
+      title: 'Complete Service & Hospitality',
+      body: 'A team that takes care of the dining experience from start to finish.',
       icon: 'service',
       image: 'step-service',
       imageAlt: 'A waiter in a tuxedo carrying a serving tray',
     },
   ],
+};
+
+export const kerala = {
+  eyebrow: 'Our signature',
+  heading: 'Rooted in Kerala.',
+  accent: 'Made to be shared.',
+  paragraphs: [
+    'Kerala is at the heart of who we are. From traditional recipes and regional specialities to the generous spirit of a Kerala feast, we bring its culinary identity to your celebrations.',
+    'Every spread carries the flavours, character and warmth that make Kerala cuisine special.',
+  ],
+  image: 'banquets-1',
+  imageAlt: 'A carved wooden doorway framed by banana plants, opening onto a long dining hall',
 };
 
 export const awards = {
@@ -203,46 +204,16 @@ export const gallery = {
 
 export const faq = {
   eyebrow: 'Questions',
-  heading: 'Good to know',
+  heading: 'Frequently asked questions',
   items: [
-    {
-      q: 'What kinds of events does KCK Gourmet Catering host?',
-      a: 'Weddings, corporate events and private parties — from engagements, sangeet, haldi, mehendi, weddings and receptions to office parties, dealer meets and AGMs, as well as housewarmings, birthdays, baby showers, anniversaries and celebration parties.',
-    },
-    {
-      q: 'Can we customise the menu?',
-      a: 'Yes — our menus are thoughtfully curated and customizable. Custom menu planning is part of every event: we curate dishes that align with your vision.',
-    },
-    {
-      q: 'Is the food only Kerala cuisine?',
-      a: 'Not at all — menus range from Kerala-inspired signatures to multi-cuisine selections, so you can shape the spread around your guests.',
-    },
-    {
-      q: 'Do you offer live food stations?',
-      a: 'Yes — on-site setup and live stations are part of our approach, for an engaging culinary experience.',
-    },
-    {
-      q: 'Do you handle the event end to end?',
-      a: 'Absolutely — from the initial discussion to the final plating, our end-to-end catering services and trained staff keep your event running smoothly.',
-    },
-    {
-      q: 'How is KCK Gourmet Catering related to Kappa Chakka Kandhari?',
-      a: 'KCK Gourmet Catering is an extension of the celebrated culinary legacy of Kappa Chakka Kandhari, designed to host unforgettable gatherings with authenticity and elegance.',
-    },
-    {
-      q: 'Where are you located?',
-      a: '10, Haddows Road, Opp. Shastri Bhavan, Thousand Lights West, Nungambakkam, Chennai – 600006.',
-    },
-    {
-      q: 'How do I enquire?',
-      a: 'Fill in the enquiry form below, or write to events@kappachakkakandhari.com — share your guest count, location and the occasion, and we’ll take it from there.',
-    },
-    // TODO (client to confirm before publishing):
-    // { q: 'How many guests can the hall seat?', a: '' },
-    // { q: 'Is parking available?', a: '' },
-    // { q: 'What are your package prices?', a: '' },
-    // { q: 'Do you arrange décor?', a: '' },
-    // { q: 'What is your alcohol policy?', a: '' },
+    { q: 'What types of events does KCK Banquets cater to?', a: 'We cater to weddings, family celebrations, corporate events and a wide range of special occasions.' },
+    { q: 'Can I customise the menu for my event?', a: 'Yes. Our team can help curate a menu based on your preferences, occasion and guest requirements.' },
+    { q: 'What cuisines do you offer?', a: 'We offer a range of culinary options, with Kerala cuisine at the heart of our food philosophy.' },
+    { q: 'Do you provide live food counters?', a: 'Yes, live food counters can be arranged based on your event requirements and menu selection.' },
+    { q: 'Do you provide catering at venues outside KCK?', a: 'Please contact our team to discuss your venue and event requirements.' },
+    { q: 'Can you accommodate both small and large gatherings?', a: 'We can discuss your guest count and recommend a suitable catering arrangement.' },
+    { q: 'How do I get a quote for my event?', a: 'Share your event date, location, guest count and requirements with our team to receive a customised proposal.' },
+    { q: 'How far in advance should I book?', a: 'We recommend enquiring early so our team has enough time to plan your menu and arrangements.' },
   ],
 };
 

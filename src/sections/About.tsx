@@ -1,5 +1,5 @@
 import { about } from '../content/content';
-import { ArchImage, KolamDivider, Frame, Sparkle } from '../components/Ornaments';
+import { ArchImage, KolamDivider, Sparkle } from '../components/Ornaments';
 
 export function About() {
   return (
@@ -16,10 +16,6 @@ export function About() {
           <Sparkle size={28} className="about__spark" />
         </div>
         <div className="about__copy">
-          <p className="eyebrow eyebrow--light" data-reveal="fade">
-            <Sparkle size={12} still />
-            <span>{about.eyebrow}</span>
-          </p>
           <h2 id="about-title" className="display-2" data-reveal="lines">
             {about.heading}
           </h2>
@@ -31,11 +27,6 @@ export function About() {
         </div>
       </div>
       <div className="container about__quote-wrap">
-        <Frame as="figure" className="about__quote">
-          <blockquote>
-            <p data-reveal="lines">{about.quote}</p>
-          </blockquote>
-        </Frame>
         <KolamDivider className="about__kolam" />
       </div>
     </section>

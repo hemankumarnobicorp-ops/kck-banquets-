@@ -12,10 +12,6 @@ export function Enquire() {
         <div className="enquire__intro">
           <HangingPhone />
           <div className="enquire__note">
-            <p className="eyebrow eyebrow--light" data-reveal="fade">
-              <Sparkle size={12} still />
-              <span>{enquiry.eyebrow}</span>
-            </p>
             <h2 id="enquire-title" className="display-2" data-reveal="lines">
               {enquiry.heading} <Sparkle size={36} className="enquire__spark" />
             </h2>

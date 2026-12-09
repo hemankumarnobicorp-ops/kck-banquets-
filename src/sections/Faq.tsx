@@ -28,7 +28,7 @@ export function Faq() {
   return (
     <section className="section faq" id="faq" data-theme="light" data-tone="linen" aria-labelledby="faq-title">
       <div className="container">
-        <SectionHeading eyebrow={faq.eyebrow} title={faq.heading} id="faq-title" />
+        <SectionHeading title={faq.heading} id="faq-title" />
         <div className="faq__grid" data-reveal="stagger">
           {cols.map((col, c) => (
             <ul key={c} className="faq__col">
