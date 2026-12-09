@@ -22,7 +22,7 @@ export function Kerala() {
     <section className="section kerala" id="kerala" data-theme="dark" aria-labelledby="kerala-title">
       <div className="container kerala__grid">
         <div className="kerala__copy">
-          <SectionHeading eyebrow={kerala.eyebrow} title={kerala.heading} accent={kerala.accent} id="kerala-title" align="left" />
+          <SectionHeading title={kerala.heading} accent={kerala.accent} id="kerala-title" align="left" />
           {kerala.paragraphs.map((p) => (
             <p key={p.slice(0, 20)} className="lead-text kerala__text" data-reveal="para">
               {p}
