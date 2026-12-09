@@ -7,7 +7,7 @@ import { EnquiryContext } from './components/EnquiryContext';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { MarqueeBand } from './sections/MarqueeBand';
-import { WhenPanels } from './sections/WhenPanels';
+import { Cuisines, Kerala } from './sections/Flavours';
 import { Events } from './sections/Events';
 import { Approach } from './sections/Approach';
 import { Awards } from './sections/Awards';
@@ -201,9 +201,10 @@ export default function App() {
         <Hero />
         <About />
         <MarqueeBand />
-        <WhenPanels />
         <Events />
+        <Cuisines />
         <Approach />
+        <Kerala />
         <Awards />
         <Gallery />
         <Faq />

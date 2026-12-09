@@ -159,7 +159,7 @@ export function Awards() {
   return (
     <section ref={root} className="section awards" id="awards" data-theme="light" aria-labelledby="awards-title">
       <div className="container awards__top">
-        <SectionHeading eyebrow={awards.eyebrow} title={awards.heading} id="awards-title" />
+        <SectionHeading title={awards.heading} id="awards-title" />
       </div>
 
       <div

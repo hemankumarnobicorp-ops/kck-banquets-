@@ -174,7 +174,11 @@ export function Hero() {
           <span className="hero__title-line hero__title-lead">
             {hero.headline.lead} <span className="script-accent">{hero.headline.accent}</span>
           </span>
-          <span className="hero__title-line hero__title-tail">{hero.headline.tail}</span>
+          <span className="hero__title-tail">
+            {hero.headline.tail.split('Kappa Chakka Kandhari')[0]}
+            <strong>Kappa Chakka Kandhari</strong>
+            {hero.headline.tail.split('Kappa Chakka Kandhari')[1]}
+          </span>
         </h1>
         <div className="hero__actions">
           <MagneticButton href={hero.primaryCta.href}>{hero.primaryCta.label}</MagneticButton>

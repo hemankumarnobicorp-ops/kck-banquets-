@@ -1,21 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ConciergeBell, Flame, MessagesSquare, NotebookPen } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ConciergeBell, Flame, MapPin, NotebookPen, UtensilsCrossed } from 'lucide-react';
 import { approach } from '../content/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import { Sparkle } from '../components/Ornaments';
 import { Picture } from '../components/Picture';
 
-const icons = { consult: MessagesSquare, menu: NotebookPen, live: Flame, service: ConciergeBell };
+const icons = { live: Flame, buffet: UtensilsCrossed, menu: NotebookPen, onsite: MapPin, service: ConciergeBell };
 
 /*
- * "A Seamless Approach" as a curved glass carousel: frosted cards stand around the inside of a
+ * "More than just catering": the services as a curved glass carousel: frosted cards stand around the inside of a
  * cylinder, so the front card faces you and its neighbours angle in from both sides. The row
  * follows the page scroll while on screen (at your pace, settling on the nearest card when you stop),
  * steps forward on its own every few seconds (paused on hover, focus, or off screen), and can be
  * moved with the arrows, arrow keys, a swipe, or by clicking a side card. No pinning.
  */
 const steps = approach.steps;
-const COPIES = 2; // the four steps repeat so both sides of the curve are always filled
+const COPIES = 2; // the services repeat so both sides of the curve are always filled
 const cards = Array.from({ length: COPIES }, (_, copy) => steps.map((s, i) => ({ s, i, copy }))).flat();
 const N = cards.length;
 const INTERVAL = 3; // seconds each step stays at the front
@@ -41,7 +40,7 @@ export function Approach() {
     gsap.to(st, { pos: target, duration: prefersReducedMotion() ? 0 : 0.8, ease: 'power3.inOut', overwrite: true });
     if (manual) {
       const s = steps[((Math.round(target) % steps.length) + steps.length) % steps.length];
-      setAnnounce(`Step ${steps.indexOf(s) + 1} of ${steps.length}: ${s.title}`);
+      setAnnounce(`Service ${steps.indexOf(s) + 1} of ${steps.length}: ${s.title}`);
     }
   }, []);
   const step = useCallback((dir: 1 | -1) => goTo(Math.round(state.current.pos + state.current.scroll) + dir, true), [goTo]);
@@ -187,10 +186,6 @@ export function Approach() {
       </div>
 
       <div className="container approach__head">
-        <p className="eyebrow eyebrow--dark" data-reveal="fade">
-          <Sparkle size={12} still />
-          <span>{approach.eyebrow}</span>
-        </p>
         <h2 id="approach-title" className="display-2" data-reveal="lines">
           {approach.heading}
         </h2>
@@ -204,7 +199,7 @@ export function Approach() {
         className="approach__stage"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Our approach in four steps"
+        aria-label="Our services"
         tabIndex={0}
         onPointerEnter={(e) => e.pointerType === 'mouse' && (state.current.hover = true)}
         onPointerLeave={() => (state.current.hover = false)}
@@ -230,7 +225,7 @@ export function Approach() {
               }}
               className="glass-card"
               aria-roledescription="slide"
-              aria-label={`Step ${i + 1} of ${steps.length}`}
+              aria-label={`Service ${i + 1} of ${steps.length}`}
               aria-hidden={copy === 0 ? undefined : true}
               onClick={() => {
                 const el = stage.current;
