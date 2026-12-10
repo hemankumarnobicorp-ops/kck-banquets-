@@ -3484,3 +3484,23 @@ label {
     font-size: min(9.6vw, 7svh);
   }
 }
+
+/* ---------- Didot headlines ----------
+   GFS Didot for the large headlines only (one weight, so no synthetic bold). The gold italic words
+   inside them stay in Cormorant italic, and every smaller heading keeps Cormorant. */
+.display-2,
+.hero__title-lead {
+  font-family: var(--font-didot);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size-adjust: none;
+  letter-spacing: 0;
+}
+.display-2 .script-accent,
+.hero__title-lead .script-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-synthesis: none;
+  font-size-adjust: 0.44;
+}

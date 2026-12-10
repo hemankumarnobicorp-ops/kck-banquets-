@@ -72,6 +72,7 @@
   /* Type */
   --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
   --font-script: var(--font-display); /* gold accents: the display face in italic */
+  --font-didot: 'GFS Didot', Didot, 'Bodoni 72', Georgia, serif; /* big headlines only */
   --font-label: 'Marcellus', 'Trajan Pro', Georgia, serif; /* menu, labels, buttons; echoes the logo */
   --font-body: 'Jost Variable', Jost, system-ui, -apple-system, 'Segoe UI', sans-serif;
 

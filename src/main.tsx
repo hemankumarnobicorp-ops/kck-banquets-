@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource/gfs-didot/latin-400.css';
 import '@fontsource/marcellus/400.css';
 import '@fontsource-variable/jost/wght.css';
 import './styles/tokens.css';
