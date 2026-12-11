@@ -40,12 +40,12 @@ export const nav = {
 export const hero = {
   // `accent` renders in the gold italic on its own line; `tail` is set smaller inside the same H1.
   headline: {
-    lead: 'When life gives you guests,',
-    accent: 'give them a feast.',
+    lead: 'The best part of every celebration?',
+    accent: 'The food.',
     tail: 'Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   },
   plain:
-    'When life gives you guests, give them a feast. Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
+    'The best part of every celebration? The food. Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
   secondaryCta: { label: 'Explore spaces', href: '#gallery' },
 };
