@@ -29,6 +29,8 @@ const config = {
   'step-menu': { kind: 'photo', widths: [480, 800, 1200] },
   'step-live': { kind: 'photo', widths: [480, 800, 1200] },
   'step-service': { kind: 'photo', widths: [480, 800, 1200] },
+  'step-drinks': { kind: 'photo', widths: [480, 800, 1200] },
+  'step-desserts': { kind: 'photo', widths: [480, 800, 1200] },
   'kck-logo': { kind: 'art', widths: [260, 517] },
   'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320, 800], trim: true },
   'bridal-showers': { kind: 'art', widths: [171] },

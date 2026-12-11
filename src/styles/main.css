@@ -3457,3 +3457,102 @@ label {
   font-synthesis: none;
   font-size-adjust: 0.44;
 }
+
+/* ---------- Chef section: About mirrored, photo on the right ---------- */
+.about--chef { padding-top: 0; }
+@media (min-width: 1024px) {
+  .about--chef .about__grid { grid-template-columns: 6fr 5fr; }
+  .about--chef .about__media { order: 2; }
+}
+
+/* ---------- Awards: organiser logo centred on a faint laurel ---------- */
+.recognition {
+  width: max(260px, calc(100vw / 5 - 16px));
+  gap: 0.55rem;
+  padding: 1.75rem 1.25rem 2rem;
+}
+.recognition__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 9rem;
+  margin-bottom: 0.5rem;
+}
+.recognition__laurel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.35;
+  filter: sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(0.95);
+}
+.recognition__logo {
+  position: relative;
+  max-width: 52%;
+  max-height: 3.4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.recognition__logo--times-food-awards { max-height: 7.6rem; }
+.recognition__logo--conde-nast-traveler { max-height: 3.8rem; }
+.recognition__logo--ndtv { max-height: 1.9rem; }
+.recognition__org {
+  position: relative;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--wine);
+}
+.recognition__name {
+  max-width: 24ch;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--wine);
+}
+.recognition__detail {
+  max-width: 28ch;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.recognition__logo--hospitality-horizon { max-width: 62%; max-height: 3rem; }
+.recognition__logo--restaurant-india-awards { max-width: 60%; max-height: 3.4rem; }
+.recognition__logo--living-foodz { max-height: 4.2rem; }
+
+/* ---------- Cuisines: the list as a centred run of names ---------- */
+.cuisines__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 62rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.cuisines__list li {
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgb(150 112 40 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+}
+
+/* Long occasion lists: compact tags that wrap, and cards that grow to fit on phones */
+@media (max-width: 1023px) {
+  .event-card { height: auto; min-height: 580px; }
+  .event-card__tags { gap: 6px; }
+  .event-card__tags li { flex: 0 0 auto; }
+  .event-card__tags .tag { width: auto; min-height: 34px; padding: 0 0.8rem; font-size: 0.72rem; }
+}

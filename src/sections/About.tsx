@@ -12,7 +12,7 @@ export function About() {
               d="M0 0H100V125H0Z"
             />
           </svg>
-          <ArchImage name="chef" alt={about.imageAlt} shape="temple" sizes="(min-width: 1024px) 40vw, 90vw" className="about__arch" />
+          <ArchImage name={about.image} alt={about.imageAlt} shape="temple" sizes="(min-width: 1024px) 40vw, 90vw" className="about__arch" />
           <Sparkle size={28} className="about__spark" />
         </div>
         <div className="about__copy">
