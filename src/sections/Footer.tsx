@@ -58,7 +58,7 @@ export function Footer() {
             </a>
             <div className="footer__socials">
               {site.socials.map((s) => (
-                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Gourmet Catering on ${s.label}`}>
+                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Catering on ${s.label}`}>
                   <InstagramIcon size={20} />
                 </a>
               ))}

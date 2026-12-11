@@ -1,6 +1,6 @@
-# KCK Gourmet Catering website
+# KCK Catering website
 
-Single-page site for KCK Gourmet Catering, Nungambakkam, Chennai. Built with Vite, React and TypeScript; motion by GSAP and Lenis; hosted on Netlify.
+Single-page site for KCK Catering, Nungambakkam, Chennai. Built with Vite, React and TypeScript; motion by GSAP and Lenis; hosted on Netlify.
 
 ## Run it
 
@@ -56,7 +56,7 @@ To change wording, edit `src/content/content.ts`. To replace a photo, put the ne
 
 - **Phone / WhatsApp number:** `+91 94451 27836` is a made-up stand-in; replace it before launch (`content.ts`, `index.html`).
 - **Instagram:** still links to `instagram.com/kckbanquets`; update if the handle changes.
-- **Google Maps:** "Get directions" searches for the old "KCK Banquets" listing until it is renamed.
+- **Google Maps:** "Get directions" searches for the old "KCK Catering" listing until it is renamed.
 - **Privacy Policy / Terms of Service:** pages do not exist yet (links point to `#`).
 - **Stats** for the "When…" section and FAQ answers on capacity, parking, pricing, décor and alcohol (commented out in `content.ts`).
 

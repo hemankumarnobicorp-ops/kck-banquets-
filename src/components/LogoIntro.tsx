@@ -87,7 +87,7 @@ export function LogoIntro() {
     <div className="intro">
       <div ref={veil} className="intro__veil" />
       <div ref={logo} className="intro__logo">
-        <Picture name="kck-gourmet-catering-logo" alt="KCK Gourmet Catering" sizes="(min-width: 768px) 400px, 70vw" priority />
+        <Picture name="kck-gourmet-catering-logo" alt="KCK Catering" sizes="(min-width: 768px) 400px, 70vw" priority />
       </div>
       <p ref={hint} className="intro__hint">
         Scroll to enter
