@@ -49,7 +49,6 @@ export function Footer() {
 
           <div className="footer__col">
             <h2 className="footer__label">Talk to us</h2>
-            {/* TODO: +91 94451 27836 is a made-up stand-in; replace before launch. */}
             <a className="footer__contact" href={site.phone.href}>
               <Phone size={16} aria-hidden="true" /> {site.phone.display}
             </a>

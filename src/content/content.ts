@@ -13,10 +13,9 @@ export const site = {
       'https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent('KCK Banquets, 10 Haddows Road, Nungambakkam, Chennai 600006'),
   },
-  // TODO: +91 94451 27836 is a made-up stand-in. Replace with the real number before launch.
-  phone: { display: '+91 94451 27836', href: 'tel:+919445127836' },
-  // TODO: confirm the WhatsApp number (currently the same placeholder as the phone).
-  whatsapp: 'https://wa.me/919445127836?text=' + encodeURIComponent('Hello KCK Catering, I would like to plan an event.'),
+  // KCK phone and WhatsApp number.
+  phone: { display: '+91 96006 41010', href: 'tel:+919600641010' },
+  whatsapp: 'https://wa.me/919600641010?text=' + encodeURIComponent('Hello KCK Catering, I would like to plan an event.'),
   email: 'events@kappachakkakandhari.com',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/kckbanquets', icon: 'instagram' as const },

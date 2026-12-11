@@ -54,7 +54,6 @@ To change wording, edit `src/content/content.ts`. To replace a photo, put the ne
 
 ## To confirm with the client
 
-- **Phone / WhatsApp number:** `+91 94451 27836` is a made-up stand-in; replace it before launch (`content.ts`, `index.html`).
 - **Instagram:** still links to `instagram.com/kckbanquets`; update if the handle changes.
 - **Google Maps:** "Get directions" searches for the old "KCK Catering" listing until it is renamed.
 - **Privacy Policy / Terms of Service:** pages do not exist yet (links point to `#`).
