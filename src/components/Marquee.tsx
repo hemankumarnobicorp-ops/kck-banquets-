@@ -36,25 +36,38 @@ export function Marquee({ children, duration = 30, direction = -1, velocity = tr
         });
         // Start deep into the infinite timeline so a negative timeScale (scrolling up) can run backwards indefinitely.
         tween.totalTime(duration * 500);
+        // Off screen it stops entirely: no transform writes, no ticker work.
+        let onScreen = true;
+        const io = new IntersectionObserver(([e]) => {
+          onScreen = e.isIntersecting;
+          if (onScreen) tween.resume();
+          else tween.pause();
+        });
+        io.observe(el);
         if (!velocity) {
           const pause = () => gsap.to(tween, { timeScale: 0.15, duration: 0.6, ease: 'power2.out' });
           const play = () => gsap.to(tween, { timeScale: 1, duration: 0.6, ease: 'power2.out' });
           el.addEventListener('pointerenter', pause);
           el.addEventListener('pointerleave', play);
           return () => {
+            io.disconnect();
             el.removeEventListener('pointerenter', pause);
             el.removeEventListener('pointerleave', play);
           };
         }
         let current = 1;
         const tick = () => {
+          if (!onScreen) return;
           const boost = Math.min(Math.abs(scrollState.velocity) * 0.22, 5);
           const target = scrollState.direction * (1 + boost);
           current += (target - current) * 0.08;
           tween.timeScale(current);
         };
         gsap.ticker.add(tick);
-        return () => gsap.ticker.remove(tick);
+        return () => {
+          io.disconnect();
+          gsap.ticker.remove(tick);
+        };
       });
     },
     [duration, direction, velocity],

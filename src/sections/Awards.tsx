@@ -97,16 +97,18 @@ export function Awards() {
     if (!section) return;
     cards.current.forEach((c, i) => c && gsap.set(c, { ...pose(depthOf(i)), zIndex: z(depthOf(i)) }));
     if (prefersReducedMotion()) return;
+    let onScreen = false;
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { rootMargin: '-25% 0px' });
+    io.observe(section);
     const tick = (_t: number, dt: number) => {
       const s = st.current;
-      const r = section.getBoundingClientRect();
-      const onScreen = r.top < window.innerHeight * 0.75 && r.bottom > window.innerHeight * 0.25;
       if (!onScreen || s.hover || s.focus || s.busy || document.hidden) return;
       s.elapsed += dt / 1000;
       if (s.elapsed >= INTERVAL) next();
     };
     gsap.ticker.add(tick);
     return () => {
+      io.disconnect();
       gsap.ticker.remove(tick);
       cards.current.forEach((c) => c && gsap.killTweensOf(c));
     };

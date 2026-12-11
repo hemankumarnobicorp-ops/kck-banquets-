@@ -105,16 +105,17 @@ export function Gallery() {
     shown.current = target();
     draw(shown.current);
 
+    let near = false;
+    const io = new IntersectionObserver(([e]) => (near = e.isIntersecting), { rootMargin: '200px 0px' });
+    io.observe(section);
     const tick = (t: number) => {
+      if (!near) return;
       const y = window.scrollY;
       if (y !== lastY) {
         lastY = y;
         lastMove = t;
         settled = false;
       }
-      // Only work while the section is on (or near) the screen.
-      const r = section.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
       const goal = target();
       // Ease the drawn deck towards the scroll position (instant with reduced motion).
       if (shown.current !== goal) {
@@ -133,6 +134,7 @@ export function Gallery() {
     };
     gsap.ticker.add(tick);
     return () => {
+      io.disconnect();
       gsap.ticker.remove(tick);
       window.removeEventListener('resize', measure);
     };
