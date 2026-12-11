@@ -3556,3 +3556,19 @@ label {
   .event-card__tags li { flex: 0 0 auto; }
   .event-card__tags .tag { width: auto; min-height: 34px; padding: 0 0.8rem; font-size: 0.72rem; }
 }
+
+/* Desktop: narrow cards fold their tag list away so the title sits at the bottom, and the open card shows it */
+@media (min-width: 1024px) {
+  .event-card__tags {
+    max-height: 0;
+    overflow: hidden;
+    gap: 7px;
+    transition: max-height 0.7s var(--ease-out);
+  }
+  .events__grid:not(:hover):not(:focus-within) .event-card:first-child .event-card__tags,
+  .event-card:hover .event-card__tags,
+  .event-card:focus-within .event-card__tags {
+    max-height: 22rem;
+  }
+  .event-card__tags .tag { min-height: 36px; padding: 0 0.9rem; font-size: 0.75rem; }
+}
