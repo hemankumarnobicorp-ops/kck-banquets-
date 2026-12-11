@@ -227,11 +227,19 @@ export function Awards() {
         {announce}
       </p>
 
-      <Marquee className="recognitions" duration={22} velocity={false} label="Recognitions">
-        {awards.recognitions.map((r) => (
-          <div className="recognition" key={r.logo}>
-            <span className="logo-mask logo-mask--ink" style={{ '--mask': `url(/images/${r.logo}-360.png)` } as React.CSSProperties} aria-hidden="true" />
-            <span className="recognition__name">{r.name}</span>
+      <Marquee className="recognitions" duration={40} velocity={false} label="Recognitions">
+        {awards.list.map((r) => (
+          <div className="recognition" key={r.org + r.title}>
+            <div className="recognition__badge">
+              <img className="recognition__laurel" src="/images/awards/laurel.png" alt="" width="584" height="332" />
+              {r.logo ? (
+                <img className={`recognition__logo recognition__logo--${r.logo}`} src={`/images/awards/${r.logo}.png`} alt={r.org} loading="lazy" />
+              ) : (
+                <span className="recognition__org">{r.org}</span>
+              )}
+            </div>
+            <span className="recognition__name">{r.title}</span>
+            <span className="recognition__detail">{r.detail}</span>
           </div>
         ))}
       </Marquee>

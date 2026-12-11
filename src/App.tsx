@@ -6,6 +6,7 @@ import { FloatingActions, QuickEnquiry } from './components/QuickEnquiry';
 import { EnquiryContext } from './components/EnquiryContext';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
+import { Chef } from './sections/Chef';
 import { MarqueeBand } from './sections/MarqueeBand';
 import { Cuisines } from './sections/Flavours';
 import { Events } from './sections/Events';
@@ -200,6 +201,7 @@ export default function App() {
       <main id="main" ref={main} tabIndex={-1}>
         <Hero />
         <About />
+        <Chef />
         <MarqueeBand />
         <Events />
         <Cuisines />

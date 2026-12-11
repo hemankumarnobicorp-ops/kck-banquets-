@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ConciergeBell, Flame, MapPin, NotebookPen, UtensilsCrossed } from 'lucide-react';
+import { CakeSlice, ChevronLeft, ChevronRight, ConciergeBell, Flame, Flower2, GlassWater, UtensilsCrossed } from 'lucide-react';
 import { approach } from '../content/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { Picture } from '../components/Picture';
 
-const icons = { live: Flame, buffet: UtensilsCrossed, menu: NotebookPen, onsite: MapPin, service: ConciergeBell };
+const icons = { live: Flame, buffet: UtensilsCrossed, decor: Flower2, drinks: GlassWater, desserts: CakeSlice, service: ConciergeBell };
 
 /*
  * "More than just catering": the services as a curved glass carousel: frosted cards stand around the inside of a

@@ -357,6 +357,36 @@
       "jpg"
     ]
   },
+  "step-desserts": {
+    "width": 2000,
+    "height": 1333,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "step-drinks": {
+    "width": 2000,
+    "height": 1333,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
   "step-live": {
     "width": 1600,
     "height": 1067,
