@@ -108,6 +108,7 @@ export function Approach() {
     io.observe(section);
 
     let lastY = window.scrollY;
+    let drawn = NaN;
     let lastScroll = 0;
     let settled = true;
     const tick = (t: number, dt: number) => {
@@ -131,11 +132,16 @@ export function Approach() {
         st.elapsed += dt / 1000;
         if (st.elapsed >= INTERVAL) goTo(Math.round(st.pos + st.scroll) + 1);
       }
-      layout();
+      const now = st.pos + st.scroll;
+      if (now !== drawn) {
+        drawn = now;
+        layout();
+      }
     };
     gsap.ticker.add(tick);
     const ro = new ResizeObserver(() => {
       measure();
+      drawn = NaN;
       layout();
     });
     ro.observe(el);

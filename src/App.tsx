@@ -182,6 +182,16 @@ export default function App() {
 
   useScrollChoreography(main);
 
+  // Sections off screen pause their looping CSS animations, so the browser only animates what you can see.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)),
+      { rootMargin: '100px 0px' },
+    );
+    document.querySelectorAll('main > section, main > div, footer').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   // Honour a hash on first load (e.g. /#gallery) after layout settles.
   useEffect(() => {
     if (!location.hash) return;
