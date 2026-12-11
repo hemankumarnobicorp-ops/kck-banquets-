@@ -1,11 +1,11 @@
 /**
- * KCK Gourmet Catering: all site copy lives here so it can be edited in one place.
+ * KCK Catering: all site copy lives here so it can be edited in one place.
  * Home page copy is the client-approved text (Dec 2026). Awards, gallery titles and contact
  * details come from the current site.
  */
 
 export const site = {
-  name: 'KCK Gourmet Catering',
+  name: 'KCK Catering',
   parent: 'Kappa Chakka Kandhari',
   address: {
     lines: ['10, Haddows Road, Opp. Shastri Bhavan,', 'Thousand Lights West, Nungambakkam,', 'Chennai – 600006'],
@@ -16,7 +16,7 @@ export const site = {
   // TODO: +91 94451 27836 is a made-up stand-in. Replace with the real number before launch.
   phone: { display: '+91 94451 27836', href: 'tel:+919445127836' },
   // TODO: confirm the WhatsApp number (currently the same placeholder as the phone).
-  whatsapp: 'https://wa.me/919445127836?text=' + encodeURIComponent('Hello KCK Gourmet Catering, I would like to plan an event.'),
+  whatsapp: 'https://wa.me/919445127836?text=' + encodeURIComponent('Hello KCK Catering, I would like to plan an event.'),
   email: 'events@kappachakkakandhari.com',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/kckbanquets', icon: 'instagram' as const },
@@ -54,7 +54,7 @@ export const about = {
   eyebrow: 'About us',
   heading: 'A little about us',
   paragraphs: [
-    'Kappa Chakka Kandhari has always celebrated the food, flavours and traditions of Kerala. Taking that passion beyond our restaurant, KCK Banquets brings exceptional catering experiences to celebrations of every scale.',
+    'Kappa Chakka Kandhari has always celebrated the food, flavours and traditions of Kerala. Taking that passion beyond our restaurant, KCK Catering brings exceptional catering experiences to celebrations of every scale.',
     'With decades of culinary experience and the expertise of Chef Reji Mathew, we bring together thoughtfully curated menus, authentic flavours and attentive hospitality. Every detail is considered, so you can focus on what matters most — celebrating with your people.',
   ],
   imageAlt: 'Chef Reji Mathew standing beside a long banquet table set beneath the trees',
@@ -110,7 +110,7 @@ export const cuisines = {
 };
 
 // "More than just catering": the services carousel (section id stays #approach).
-// TODO (client): match these service descriptions against the facilities KCK Banquets actually provides.
+// TODO (client): match these service descriptions against the facilities KCK Catering actually provides.
 export const approach = {
   eyebrow: 'Our services',
   heading: 'More than just catering.',
@@ -155,18 +155,6 @@ export const approach = {
   ],
 };
 
-export const kerala = {
-  eyebrow: 'Our signature',
-  heading: 'Rooted in Kerala.',
-  accent: 'Made to be shared.',
-  paragraphs: [
-    'Kerala is at the heart of who we are. From traditional recipes and regional specialities to the generous spirit of a Kerala feast, we bring its culinary identity to your celebrations.',
-    'Every spread carries the flavours, character and warmth that make Kerala cuisine special.',
-  ],
-  image: 'banquets-1',
-  imageAlt: 'A carved wooden doorway framed by banana plants, opening onto a long dining hall',
-};
-
 export const awards = {
   eyebrow: 'Recognition',
   heading: 'Awards & Accolades',
@@ -206,7 +194,7 @@ export const faq = {
   eyebrow: 'Questions',
   heading: 'Frequently asked questions',
   items: [
-    { q: 'What types of events does KCK Banquets cater to?', a: 'We cater to weddings, family celebrations, corporate events and a wide range of special occasions.' },
+    { q: 'What types of events does KCK Catering cater to?', a: 'We cater to weddings, family celebrations, corporate events and a wide range of special occasions.' },
     { q: 'Can I customise the menu for my event?', a: 'Yes. Our team can help curate a menu based on your preferences, occasion and guest requirements.' },
     { q: 'What cuisines do you offer?', a: 'We offer a range of culinary options, with Kerala cuisine at the heart of our food philosophy.' },
     { q: 'Do you provide live food counters?', a: 'Yes, live food counters can be arranged based on your event requirements and menu selection.' },
@@ -227,8 +215,8 @@ export const enquiry = {
 };
 
 export const footer = {
-  wordmark: 'KCK Gourmet Catering',
-  copyright: '© 2026 KCK Gourmet Catering. All rights reserved.',
+  wordmark: 'KCK Catering',
+  copyright: '© 2026 KCK Catering. All rights reserved.',
   // TODO: Privacy Policy and Terms of Service link to "#" on the current site; add real pages.
   legal: [
     { label: 'Privacy Policy', href: '#' },
