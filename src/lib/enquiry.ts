@@ -38,14 +38,39 @@ export function enquiryText(p: EnquiryPayload) {
   return lines.join('\n');
 }
 
+/** Minutes before the same browser can open a second enquiry: stops double taps and repeat spam. */
+const COOLDOWN_MIN = 3;
+const SENT_KEY = 'kck-enquiry-sent';
+
+function minutesSinceLastEnquiry() {
+  try {
+    const at = Number(localStorage.getItem(SENT_KEY));
+    return at ? (Date.now() - at) / 60000 : Infinity;
+  } catch {
+    return Infinity; // storage blocked (private mode): no limit rather than no enquiries
+  }
+}
+
+export const RECENT_MESSAGE =
+  "You've just sent us an enquiry, so we haven't opened WhatsApp again. Our events team will get back to you shortly.";
+
 /**
  * Opens WhatsApp with the enquiry. Must run straight from the submit click (before any await),
  * or the browser blocks the new tab; if it is blocked anyway, this tab goes to WhatsApp instead.
+ * A second enquiry from the same browser within a few minutes is not opened again.
  */
 export async function sendEnquiry(payload: EnquiryPayload): Promise<string> {
+  if (minutesSinceLastEnquiry() < COOLDOWN_MIN) return RECENT_MESSAGE;
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(enquiryText(payload))}`;
-  const win = window.open(url, '_blank', 'noopener');
-  if (!win) window.location.href = url;
+  // No 'noopener' feature here: with it, window.open always returns null and the fallback would fire too.
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
+  else window.location.href = url;
+  try {
+    localStorage.setItem(SENT_KEY, String(Date.now()));
+  } catch {
+    /* storage blocked: fine */
+  }
   return 'WhatsApp has opened with your enquiry. Tap send there and our events team will get back to you shortly.';
 }
 

@@ -3582,32 +3582,6 @@ label {
   background: linear-gradient(155deg, rgb(255 255 255 / 0.9), rgb(var(--rgb-paper) / 0.9) 45%, rgb(var(--rgb-paper) / 0.92));
 }
 
-/* ---------- Hero strip: the award organisers' own logos on small ivory plaques ---------- */
-.logo-chip {
-  align-items: center;
-  padding-inline: clamp(0.5rem, 1.4vw, 1rem);
-}
-.logo-chip__img {
-  display: block;
-  box-sizing: content-box;
-  height: 26px;
-  width: auto;
-  max-width: 120px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgb(250 244 232 / 0.94);
-  object-fit: contain;
-}
-.logo-chip__img--times-food-awards { height: 42px; padding: 0 10px; }
-.logo-chip__img--living-foodz { height: 32px; padding-block: 5px; }
-.logo-chip__img--ndtv { height: 18px; padding-block: 12px; }
-@media (min-width: 768px) {
-  .logo-chip__img { height: 30px; }
-  .logo-chip__img--times-food-awards { height: 46px; }
-  .logo-chip__img--living-foodz { height: 36px; }
-  .logo-chip__img--ndtv { height: 20px; padding-block: 13px; }
-}
-
 /* ---------- Occasions: folded desktop cards preview a few occasions and "+N more" ---------- */
 .event-card__more { display: none; }
 @media (min-width: 1024px) {
@@ -3628,4 +3602,13 @@ label {
     color: var(--ivory);
   }
   .events__grid:not(:hover):not(:focus-within) .event-card:first-child .event-card__more { display: none; }
+}
+
+/* Bot trap field: off screen, never seen or reached by people. */
+.form__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

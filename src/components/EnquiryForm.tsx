@@ -61,6 +61,12 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
       document.getElementById(id(firstInvalid))?.focus();
       return;
     }
+    // Bot trap: people never see the "company" box, scripts fill every field. Pretend it worked.
+    const trap = formRef.current?.elements.namedItem('company') as HTMLInputElement | null;
+    if (trap?.value) {
+      setStatus('sent');
+      return;
+    }
     const [service, event] = values.service.split('::');
     setStatus('sending');
     setServerMsg('');
@@ -129,6 +135,10 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
 
   return (
     <form ref={formRef} className={`form ${compact ? 'form--compact' : ''}`} onSubmit={onSubmit} noValidate>
+      <div className="form__trap" aria-hidden="true">
+        <label htmlFor={id('company')}>Leave this empty</label>
+        <input id={id('company')} name="company" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <div className="form__grid">
         <div className="field">
           <label htmlFor={id('name')}>
