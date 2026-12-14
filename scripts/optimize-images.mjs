@@ -43,6 +43,14 @@ const config = {
   'restaurant-award': { kind: 'mask', widths: [360], trim: true },
   'times-food-nightlife': { kind: 'mask', widths: [360], trim: true },
   'enquire-phone': { kind: 'art', widths: [141, 282] },
+  // Gallery photos from the KCK Drive (banquet/ODC shoot and Onam press images).
+  'event-guests-dining': { kind: 'photo', widths: [600, 1000, 1600] },
+  'event-buffet-blue': { kind: 'photo', widths: [600, 1000, 1600] },
+  'event-banquet-room': { kind: 'photo', widths: [600, 1000, 1600] },
+  'event-long-table': { kind: 'photo', widths: [600, 1000, 1600] },
+  'onam-sadya': { kind: 'photo', widths: [600, 1000, 1600] },
+  'onam-sadya-spread': { kind: 'photo', widths: [600, 1000, 1600] },
+  'onam-payasams': { kind: 'photo', widths: [600, 1000, 1600] },
   // About mosaic: small tiles cut from the client's collage, kept at their own size.
   'about-spread': { kind: 'photo', widths: [414] },
   'about-prawn': { kind: 'photo', widths: [336] },

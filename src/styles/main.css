@@ -1732,196 +1732,6 @@ html.motion-ok main > .hero {
   color: var(--ink-muted);
 }
 
-/* ---------- Gallery: the scroll deck ----------
-   A tall section with a sticky stage: the page scrolls through it while the deck stays on screen.
-   JS draws each card (translate3d / rotateX) from the scroll position. */
-.gallery {
-  --per: 42svh; /* scroll distance per photo */
-  position: relative;
-  height: calc(100svh + (var(--count, 7) - 1) * var(--per));
-  color: var(--ink);
-}
-.gallery__sticky {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100svh;
-  min-height: 560px;
-  padding: clamp(10rem, 21svh, 10.75rem) var(--gutter) clamp(1.5rem, 4svh, 2.5rem); /* clears the header */
-  overflow: hidden;
-  overflow: clip;
-  isolation: isolate; /* card z-indexes stay inside, below the header and contact dock */
-  text-align: center;
-}
-.gallery__heading .display-2 {
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
-}
-.gallery__heading .script-accent {
-  display: block;
-  margin-top: 0.05em;
-  font-size: 0.62em;
-}
-.gallery__caption {
-  position: relative;
-  z-index: 300; /* always above the deck */
-  display: grid;
-  gap: 0.3rem;
-  margin-top: clamp(0.75rem, 2svh, 1.25rem);
-}
-.gallery__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  color: var(--ink);
-}
-
-/* The deck: cards share one perspective; the vanishing point sits above, so cards further
-   back rise and narrow like the edges of a tilted stack. */
-.gallery__deck {
-  --card-w: min(640px, 48vw, calc((100svh - 330px) * 1.02));
-  position: relative;
-  width: var(--card-w);
-  height: calc(var(--card-w) * 0.97);
-  margin-block: auto;
-  perspective: 1600px;
-  perspective-origin: 50% 10%;
-}
-.gallery__deck::after {
-  content: '';
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 0;
-  height: 16%;
-  background: radial-gradient(ellipse at 50% 30%, rgb(var(--rgb-wine-deep) / 0.45), transparent 70%);
-  pointer-events: none;
-}
-.deck-card {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 11%;
-  aspect-ratio: 16 / 10;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--linen);
-  /* Layered shadow (contact, mid, ambient) so the photos look lifted off the page. */
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.7),
-    0 2px 4px rgb(var(--rgb-wine-deep) / 0.1),
-    0 16px 30px -12px rgb(var(--rgb-wine-deep) / 0.3),
-    0 46px 84px -30px rgb(var(--rgb-wine-deep) / 0.55);
-  transform-origin: 50% 100%;
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  cursor: pointer;
-}
-.deck-card picture,
-.deck-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-/* Cards further back settle into the mist. */
-.deck-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--mist);
-  opacity: calc(var(--dim, 0) * 0.5);
-  pointer-events: none;
-}
-/* The front card gets a fine cream inner frame, like a mounted print. */
-.deck-card::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  z-index: 1;
-  border: 1px solid rgb(var(--rgb-ivory) / 0.55);
-  border-radius: 6px;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-soft);
-  pointer-events: none;
-}
-.deck-card.is-front::before {
-  opacity: 1;
-}
-.deck-card:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-/* Position dots, right edge. */
-.gallery__dots {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  display: grid;
-  gap: 2px;
-  list-style: none;
-  transform: translateY(-50%);
-}
-.gallery__dots button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-}
-.gallery__dots button::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgb(var(--rgb-ink) / 0.22);
-  transition:
-    height 0.4s var(--ease-out),
-    background-color 0.4s;
-}
-.gallery__dots button:hover::before {
-  background: rgb(var(--rgb-ink) / 0.5);
-}
-.gallery__dots button.is-active::before {
-  height: 18px;
-  background: var(--accent);
-}
-
-.gallery__hint {
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  transition: opacity 0.6s var(--ease-soft);
-}
-.gallery__hint.is-hidden {
-  opacity: 0;
-}
-
-@media (max-width: 899px) {
-  .gallery {
-    --per: 34svh;
-  }
-  .gallery__deck {
-    --card-w: min(74vw, calc((100svh - 320px) * 1.02));
-    order: 2;
-  }
-  .gallery__dots {
-    right: 2px;
-  }
-  /* Phones: the hint sits under the caption, clear of the contact dock at the bottom. */
-  .gallery__hint {
-    order: 1;
-    margin-top: 0.5rem;
-  }
-}
-
-.kck-lightbox .yarl__button {
-  filter: none;
-  color: var(--ivory);
-}
-
 /* ---------- FAQ ---------- */
 .faq__grid {
   display: grid;
@@ -3689,5 +3499,137 @@ body {
 @media (hover: hover) {
   .about__tile:hover img {
     transform: scale(1.05);
+  }
+}
+
+/* ---------- Gallery: the endless photo wall ----------
+   A dark, curved wall of square tiles. Tiles are created and moved by Gallery.tsx; only the frame,
+   caption and vignette live here. */
+.gallery-wall {
+  padding-bottom: 0;
+}
+.gallery-wall .section-heading,
+.gallery-wall .container {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.gallery-wall__stage {
+  position: relative;
+  height: clamp(440px, 74svh, 800px);
+  overflow: hidden;
+  background: var(--wine-deep);
+  perspective: 1100px;
+  touch-action: pan-y; /* phones: vertical swipes scroll the page, sideways swipes move the wall */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.gallery-wall__stage.is-dragging {
+  cursor: grabbing;
+}
+.gallery-wall__stage:focus-visible {
+  box-shadow: inset 0 0 0 3px rgb(var(--rgb-gold) / 0.7);
+}
+.gallery-wall__plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.gtile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+  box-sizing: border-box;
+  border: 1px solid rgb(var(--rgb-gold) / 0.32);
+  border-top: 0;
+  background: rgb(0 0 0 / 0.12);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: background-color 0.3s ease;
+}
+@media (hover: hover) {
+  .gtile:hover {
+    background: rgb(var(--rgb-gold) / 0.22);
+  }
+}
+.gtile img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  background: rgb(var(--rgb-wine) / 0.6);
+  pointer-events: none;
+}
+.gtile__cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--ivory-muted);
+  white-space: nowrap;
+}
+.gtile__cap > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--ivory);
+}
+.gtile__tag {
+  color: var(--gold);
+}
+.gallery-wall__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 32%,
+    rgb(var(--rgb-wine-deep) / 0.25) 58%,
+    rgb(var(--rgb-wine-deep) / 0.82) 86%,
+    var(--wine-deep) 100%
+  );
+}
+.gallery-wall__hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  transform: translateX(-50%);
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgb(var(--rgb-gold) / 0.45);
+  border-radius: 999px;
+  background: rgb(var(--rgb-wine-deep) / 0.75);
+  font-size: 0.8125rem;
+  color: var(--ivory);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.gallery-wall__hint.is-hidden {
+  opacity: 0;
+}
+@media (max-width: 599px) {
+  .gtile {
+    padding: 7px;
+    gap: 6px;
+  }
+  .gtile__cap {
+    font-size: 0.625rem;
+  }
+}
+@media (max-width: 767px) {
+  /* keep the hint clear of the floating WhatsApp / Enquiry buttons */
+  .gallery-wall__hint {
+    top: 1rem;
+    bottom: auto;
   }
 }

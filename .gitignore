@@ -19,3 +19,5 @@ KCK_Banquets_Redesign_Prompt.md
 
 # Temporary reference videos used during design reviews
 public/__ref
+incoming/
+.playwright-mcp/

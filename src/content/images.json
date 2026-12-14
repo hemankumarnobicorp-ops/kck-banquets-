@@ -358,6 +358,66 @@
       "png"
     ]
   },
+  "event-banquet-room": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "event-buffet-blue": {
+    "width": 2400,
+    "height": 1800,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "event-guests-dining": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "event-long-table": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
   "hospitality-award": {
     "width": 584,
     "height": 333,
@@ -420,6 +480,51 @@
     "formats": [
       "webp",
       "png"
+    ]
+  },
+  "onam-payasams": {
+    "width": 2664,
+    "height": 3996,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "onam-sadya-spread": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "onam-sadya": {
+    "width": 6000,
+    "height": 4000,
+    "kind": "photo",
+    "widths": [
+      600,
+      1000,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
     ]
   },
   "restaurant-award": {
