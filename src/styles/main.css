@@ -2695,7 +2695,7 @@ html.menu-open .dock {
 }
 @media (min-width: 1100px) {
   .footer__grid {
-    grid-template-columns: 1.2fr 1fr 1.4fr 0.9fr;
+    grid-template-columns: 1fr 2fr 1.2fr 0.9fr;
   }
 }
 
@@ -3624,12 +3624,36 @@ body {
 }
 
 /* Footer: one block per location (Chennai, Bengaluru) */
-.footer__place + .footer__place {
-  margin-top: 1.5rem;
+.footer__places {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* side by side on every screen, phones included */
+  gap: 1.25rem clamp(1rem, 3vw, 2rem);
 }
 .footer__city {
   margin-bottom: 0.35rem;
   font-size: 1rem;
   font-weight: 600;
   color: var(--ivory);
+}
+
+/* The two addresses sit side by side, so Visit takes a full row on tablets and a wide column on desktop. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .footer__col--visit {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 479px) {
+  .footer__place address {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+}
+/* Line both "Get directions" links up, however many lines each address takes. */
+.footer__place {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer__place .text-link {
+  margin-top: auto;
 }

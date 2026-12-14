@@ -1,10 +1,10 @@
-import { useRef } from 'react';
-import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { footer, nav, site } from '../content/content';
-import { scrollToHash } from '../lib/motion';
-import { Picture } from '../components/Picture';
-import { InstagramIcon } from '../components/Icons';
-import { SparkleRule } from '../components/Ornaments';
+import { useRef } from "react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { footer, nav, site } from "../content/content";
+import { scrollToHash } from "../lib/motion";
+import { Picture } from "../components/Picture";
+import { InstagramIcon } from "../components/Icons";
+import { SparkleRule } from "../components/Ornaments";
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
@@ -16,26 +16,45 @@ export function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <Picture name="kck-logo" alt="Kappa Chakka Kandhari" sizes="180px" className="footer__parent" />
-            <p>An extension of the celebrated culinary legacy of Kappa Chakka Kandhari.</p>
+            <Picture
+              name="kck-logo"
+              alt="Kappa Chakka Kandhari"
+              sizes="180px"
+              className="footer__parent"
+            />
+            <p>
+              An extension of the celebrated culinary legacy of Kappa Chakka
+              Kandhari.
+            </p>
           </div>
 
-          <div className="footer__col">
+          <div className="footer__col footer__col--visit">
             <h2 className="footer__label">Visit</h2>
-            {site.addresses.map((a) => (
-              <div key={a.city} className="footer__place">
-                <h3 className="footer__city">{a.city}</h3>
-                <address>
-                  {a.lines.map((l) => (
-                    <span key={l}>{l}</span>
-                  ))}
-                </address>
-                <a className="text-link text-link--dark" href={a.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  <MapPin size={16} aria-hidden="true" /> Get directions<span className="visually-hidden"> to our {a.city} location</span>{' '}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-            ))}
+            <div className="footer__places">
+              {site.addresses.map((a) => (
+                <div key={a.city} className="footer__place">
+                  <h3 className="footer__city">{a.city}</h3>
+                  <address>
+                    {a.lines.map((l) => (
+                      <span key={l}>{l}</span>
+                    ))}
+                  </address>
+                  <a
+                    className="text-link text-link--dark"
+                    href={a.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin size={16} aria-hidden="true" /> Get directions
+                    <span className="visually-hidden">
+                      {" "}
+                      to our {a.city} location
+                    </span>{" "}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="footer__col">
@@ -48,7 +67,13 @@ export function Footer() {
             </a>
             <div className="footer__socials">
               {site.socials.map((s) => (
-                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Catering on ${s.label}`}>
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`KCK Catering on ${s.label}`}
+                >
                   <InstagramIcon size={20} />
                 </a>
               ))}
@@ -87,7 +112,12 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <button type="button" className="round-btn round-btn--dark" onClick={() => scrollToHash('#top')} aria-label="Back to top">
+          <button
+            type="button"
+            className="round-btn round-btn--dark"
+            onClick={() => scrollToHash("#top")}
+            aria-label="Back to top"
+          >
             <ArrowUp size={18} aria-hidden="true" />
           </button>
         </div>

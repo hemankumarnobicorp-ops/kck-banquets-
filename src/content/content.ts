@@ -7,16 +7,8 @@
 export const site = {
   name: 'KCK Catering',
   parent: 'Kappa Chakka Kandhari',
-  // Our two locations, shown together in the footer. The first is the main one (menu link, search listing).
+  // Our two locations, shown side by side in the footer: Bengaluru first, then Chennai.
   addresses: [
-    {
-      city: 'Chennai',
-      short: 'Haddows Road, Nungambakkam',
-      lines: ['10, Haddows Road, Opp. Shastri Bhavan,', 'Thousand Lights West, Nungambakkam,', 'Chennai – 600006'],
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent('KCK Banquets, 10 Haddows Road, Nungambakkam, Chennai 600006'),
-    },
     {
       city: 'Bengaluru',
       short: '18th Main Road, Koramangala',
@@ -24,6 +16,14 @@ export const site = {
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=' +
         encodeURIComponent('438, 18th Main Rd, 6th Block, Koramangala, Bengaluru, Karnataka 560095'),
+    },
+    {
+      city: 'Chennai',
+      short: 'Haddows Road, Nungambakkam',
+      lines: ['10, Haddows Road, Opp. Shastri Bhavan,', 'Thousand Lights West, Nungambakkam,', 'Chennai – 600006'],
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('KCK Banquets, 10 Haddows Road, Nungambakkam, Chennai 600006'),
     },
   ],
   // KCK phone and WhatsApp number.
@@ -59,7 +59,7 @@ export const hero = {
   plain:
     'The best part of every celebration? The food. Signature catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
-  secondaryCta: { label: 'See our work', href: '#gallery' },
+  secondaryCta: { label: 'View our celebrations', href: '#gallery' },
 };
 
 export const about = {
