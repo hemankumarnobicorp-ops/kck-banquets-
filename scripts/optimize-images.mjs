@@ -32,7 +32,7 @@ const config = {
   'step-drinks': { kind: 'photo', widths: [480, 800, 1200] },
   'step-desserts': { kind: 'photo', widths: [480, 800, 1200] },
   'kck-logo': { kind: 'art', widths: [260, 517] },
-  'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320, 800], trim: true },
+  'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320, 480, 800], trim: true },
   'bridal-showers': { kind: 'art', widths: [171] },
   'corporate-parties': { kind: 'art', widths: [213] },
   'housewarming-parties': { kind: 'art', widths: [198] },
@@ -74,7 +74,7 @@ for (const file of fs.readdirSync(SRC)) {
       await resized.clone().jpeg({ quality: q + 6, mozjpeg: true }).toFile(`${OUT}/${name}-${w}.jpg`);
       entry.formats = ['avif', 'webp', 'jpg'];
     } else {
-      await resized.clone().webp({ quality: 88, alphaQuality: 90 }).toFile(`${OUT}/${name}-${w}.webp`);
+      await resized.clone().webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(`${OUT}/${name}-${w}.webp`);
       await resized.clone().png({ compressionLevel: 9, palette: cfg.kind !== 'art' || w < 300 }).toFile(`${OUT}/${name}-${w}.png`);
       entry.formats = ['webp', 'png'];
     }

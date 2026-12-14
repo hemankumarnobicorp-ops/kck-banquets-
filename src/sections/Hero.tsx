@@ -130,7 +130,7 @@ export function Hero() {
       mm.add(MQ.motion, () => {
         const media = el.querySelector('.hero__media');
         const actions = el.querySelectorAll('.hero__actions > *, .hero__scroll, .hero__strip, .hero__video-toggle');
-        const split = SplitText.create(el.querySelectorAll('.hero__title-line'), { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+        const split = SplitText.create(el.querySelectorAll('.hero__title-line'), { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none' });
 
         gsap.set(media, { scale: 1.15 });
         gsap.set(split.lines, { yPercent: 110 });

@@ -50,6 +50,7 @@ function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
         splits.push(
           SplitText.create(el, {
             type: 'lines',
+            aria: 'none', // whole lines read fine as they are; aria-label on a <p> is not allowed
             mask: 'lines',
             linesClass: 'split-line',
             autoSplit: true,
@@ -69,6 +70,7 @@ function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
         splits.push(
           SplitText.create(el, {
             type: 'lines',
+            aria: 'none', // whole lines read fine as they are; aria-label on a <p> is not allowed
             autoSplit: true,
             onSplit: (self) =>
               gsap.from(self.lines, {
