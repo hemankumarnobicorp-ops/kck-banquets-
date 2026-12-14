@@ -16,6 +16,9 @@ function serviceValue(group: string, tag: string) {
  * Desktop: three tall arch-topped cards; hovering or focusing one widens it and staggers its tags in.
  * Mobile: a swipeable snap carousel with tags always visible.
  */
+/** Occasions a folded (narrow) desktop card shows before "+N more". */
+const PREVIEW = 3;
+
 export function Events() {
   const { openEnquiry } = useEnquiry();
 
@@ -55,6 +58,11 @@ export function Events() {
                     </button>
                   </li>
                 ))}
+                {card.tags.length > PREVIEW && (
+                  <li className="event-card__more" aria-hidden="true">
+                    +{card.tags.length - PREVIEW} more
+                  </li>
+                )}
               </ul>
             </div>
           </li>

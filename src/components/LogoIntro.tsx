@@ -3,12 +3,12 @@ import { gsap, lockScroll, prefersReducedMotion } from '../lib/motion';
 import { Picture } from './Picture';
 
 /*
- * The opening: a large logo on burgundy. Scrolling down (wheel, swipe or arrow keys) carries it up
- * into its place at the top of the header while the burgundy fades to reveal the hero. It happens
- * once per page load; after it has landed it never replays until the page is refreshed.
+ * The opening: a large logo on burgundy that glides up into its place in the header on its own after
+ * a short pause, while the burgundy fades to reveal the hero. Any scroll, swipe or key finishes it at
+ * once, so nobody has to wait or work out how to get in. Plays once per page load.
  * Skipped with reduced motion and when the link points at a section (e.g. /#gallery).
  */
-const DISTANCE = 650; // px of scrolling from big logo to landed
+const HOLD = 900; // ms the big logo rests before gliding into the header
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const smooth = (n: number) => n * n * (3 - 2 * n);
 
@@ -16,7 +16,6 @@ export function LogoIntro() {
   const [active, setActive] = useState(() => !prefersReducedMotion() && !location.hash);
   const veil = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLDivElement>(null);
-  const hint = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (!active) return;
@@ -28,33 +27,35 @@ export function LogoIntro() {
 
     let target = 0;
     let shown = 0;
-    let touchY = 0;
-    const push = (px: number) => (target = clamp01(target + px / DISTANCE));
+    // Safety: whatever the frame rate, the intro is gone a moment after it starts to glide.
+    let cutoff = 0;
+    const finish = () => {
+      if (target === 1) return;
+      target = 1;
+      cutoff = window.setTimeout(() => setActive(false), 1800);
+    };
+    const auto = window.setTimeout(finish, HOLD);
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      push(e.deltaY * (e.deltaMode === 1 ? 32 : 1));
+      finish();
     };
-    const onTouchStart = (e: TouchEvent) => (touchY = e.touches[0].clientY);
-    const onTouchMove = (e: TouchEvent) => {
-      e.preventDefault();
-      push((touchY - e.touches[0].clientY) * 1.8);
-      touchY = e.touches[0].clientY;
-    };
+    const onTouchStart = () => finish();
+    const onTouchMove = (e: TouchEvent) => e.preventDefault();
     const onKey = (e: KeyboardEvent) => {
-      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) push(DISTANCE * 0.34);
-      else if (e.key === 'ArrowUp' || e.key === 'PageUp') push(-DISTANCE * 0.34);
-      else if (['Tab', 'Enter', 'Escape', 'End'].includes(e.key)) target = 1;
-      else return;
-      if (e.key !== 'Tab') e.preventDefault();
+      if (['ArrowDown', 'PageDown', ' ', 'Enter', 'Escape', 'End', 'Tab'].includes(e.key)) {
+        finish();
+        if (e.key !== 'Tab') e.preventDefault();
+      }
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('keydown', onKey);
 
-    const tick = () => {
-      shown += (target - shown) * 0.12;
+    // Time-based easing, so a slow or busy phone finishes as quickly as a fast laptop.
+    const tick = (_t: number, dt: number) => {
+      shown += (target - shown) * (1 - Math.pow(0.91, Math.min(dt, 100) / 16.7));
       if (target === 1 && shown > 0.995) shown = 1;
       const big = logo.current;
       const home = document.querySelector('.medallion__logo img')?.getBoundingClientRect();
@@ -66,12 +67,13 @@ export function LogoIntro() {
         big.style.transform = `translate(-50%, -50%) translate3d(${(dx * e).toFixed(1)}px, ${(dy * e).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
       }
       if (veil.current) veil.current.style.opacity = (1 - smooth(clamp01((shown - 0.25) / 0.75))).toFixed(3);
-      if (hint.current) hint.current.style.opacity = clamp01(1 - shown * 5).toFixed(3);
       if (shown === 1) setActive(false); // landed: hand over to the header's own logo
     };
     gsap.ticker.add(tick);
 
     return () => {
+      window.clearTimeout(auto);
+      window.clearTimeout(cutoff);
       gsap.ticker.remove(tick);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('touchstart', onTouchStart);
@@ -89,9 +91,6 @@ export function LogoIntro() {
       <div ref={logo} className="intro__logo">
         <Picture name="kck-gourmet-catering-logo" alt="KCK Catering" sizes="(min-width: 768px) 400px, 70vw" priority />
       </div>
-      <p ref={hint} className="intro__hint">
-        Scroll to enter
-      </p>
     </div>
   );
 }

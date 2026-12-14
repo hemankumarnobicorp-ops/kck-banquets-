@@ -46,7 +46,7 @@ export const hero = {
   plain:
     'The best part of every celebration? The food. Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
-  secondaryCta: { label: 'Explore spaces', href: '#gallery' },
+  secondaryCta: { label: 'See our work', href: '#gallery' },
 };
 
 export const about = {

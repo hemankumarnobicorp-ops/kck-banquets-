@@ -202,9 +202,9 @@ export function Hero() {
 
       <div className="hero__strip">
         <Marquee duration={38} velocity={false} label="Awards and press recognition">
-          {awards.recognitions.map((r) => (
-            <span className="logo-chip" key={r.logo} title={r.name}>
-              <span className="logo-mask" style={{ '--mask': `url(/images/${r.logo}-360.png)` } as React.CSSProperties} role="img" aria-label={r.name} />
+          {awards.list.filter((r) => r.logo).map((r) => (
+            <span className="logo-chip" key={r.org}>
+              <img src={`/images/awards/${r.logo}.png`} alt={r.org} className={`logo-chip__img logo-chip__img--${r.logo}`} loading="lazy" decoding="async" />
             </span>
           ))}
         </Marquee>

@@ -3581,3 +3581,51 @@ label {
   backdrop-filter: none;
   background: linear-gradient(155deg, rgb(255 255 255 / 0.9), rgb(var(--rgb-paper) / 0.9) 45%, rgb(var(--rgb-paper) / 0.92));
 }
+
+/* ---------- Hero strip: the award organisers' own logos on small ivory plaques ---------- */
+.logo-chip {
+  align-items: center;
+  padding-inline: clamp(0.5rem, 1.4vw, 1rem);
+}
+.logo-chip__img {
+  display: block;
+  box-sizing: content-box;
+  height: 26px;
+  width: auto;
+  max-width: 120px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(250 244 232 / 0.94);
+  object-fit: contain;
+}
+.logo-chip__img--times-food-awards { height: 42px; padding: 0 10px; }
+.logo-chip__img--living-foodz { height: 32px; padding-block: 5px; }
+.logo-chip__img--ndtv { height: 18px; padding-block: 12px; }
+@media (min-width: 768px) {
+  .logo-chip__img { height: 30px; }
+  .logo-chip__img--times-food-awards { height: 46px; }
+  .logo-chip__img--living-foodz { height: 36px; }
+  .logo-chip__img--ndtv { height: 20px; padding-block: 13px; }
+}
+
+/* ---------- Occasions: folded desktop cards preview a few occasions and "+N more" ---------- */
+.event-card__more { display: none; }
+@media (min-width: 1024px) {
+  .event-card__tags { max-height: none; overflow: visible; }
+  .event-card__tags li { opacity: 1; transform: none; }
+  .event-card:not(:hover):not(:focus-within) .event-card__tags li:nth-child(n + 4):not(.event-card__more) { display: none; }
+  .events__grid:not(:hover):not(:focus-within) .event-card:first-child .event-card__tags li:nth-child(n + 4):not(.event-card__more) { display: list-item; }
+  .event-card:not(:hover):not(:focus-within) .event-card__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--rgb-gold) / 0.85);
+    background: rgb(var(--rgb-wine-deep) / 0.55);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ivory);
+  }
+  .events__grid:not(:hover):not(:focus-within) .event-card:first-child .event-card__more { display: none; }
+}
