@@ -243,7 +243,7 @@ export const enquiry = {
   heading: 'Enquire now',
   // connective
   sub: 'No long forms, no fuss — just a few details to begin planning your celebration.',
-  successTitle: 'Enquiry sent',
+  successTitle: 'Almost there',
   successBody: 'Thank you — our events team will call you shortly to start planning.',
 };
 

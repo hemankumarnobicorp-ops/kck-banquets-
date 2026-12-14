@@ -210,7 +210,7 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
         icon={status === 'sending' ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
         className="form__submit"
       >
-        {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+        {status === 'sending' ? 'Opening WhatsApp…' : 'Send on WhatsApp'}
       </MagneticButton>
       <span className="visually-hidden" aria-live="polite">
         {status === 'sending' ? 'Sending your enquiry' : ''}

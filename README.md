@@ -22,7 +22,7 @@ Node 22 or newer (see `.nvmrc`).
 2. Netlify reads the build command (`npm run build`) and publish folder (`dist`) from `netlify.toml`. Click **Deploy**.
 3. Every push to `main` redeploys automatically.
 
-**Enquiry form:** add `VITE_ENQUIRY_ENDPOINT` under **Site configuration > Environment variables** with the live backend URL, then redeploy. Until then the form posts to `http://localhost:5000/send-enquiry`, which only exists on a developer's machine.
+**Enquiry form:** there is no backend. Sending the form opens WhatsApp to the KCK number with the enquiry details typed in (`src/lib/enquiry.ts`).
 
 ## Where things live
 

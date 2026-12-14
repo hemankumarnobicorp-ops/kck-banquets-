@@ -5,8 +5,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Set VITE_ENQUIRY_ENDPOINT in Netlify (Site settings > Environment variables) to the live
-  # enquiry backend. Without it the form posts to http://localhost:5000/send-enquiry.
 
 # Scripts, styles and fonts have content hashes in their names: cache them for a year.
 [[headers]]
