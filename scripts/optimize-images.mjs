@@ -43,6 +43,14 @@ const config = {
   'restaurant-award': { kind: 'mask', widths: [360], trim: true },
   'times-food-nightlife': { kind: 'mask', widths: [360], trim: true },
   'enquire-phone': { kind: 'art', widths: [141, 282] },
+  // About mosaic: small tiles cut from the client's collage, kept at their own size.
+  'about-spread': { kind: 'photo', widths: [414] },
+  'about-prawn': { kind: 'photo', widths: [336] },
+  'about-dining': { kind: 'photo', widths: [443] },
+  'about-hall': { kind: 'photo', widths: [157] },
+  'about-biryani': { kind: 'photo', widths: [159] },
+  'about-fishcurry': { kind: 'photo', widths: [167] },
+  'about-beef': { kind: 'photo', widths: [155] },
 };
 
 fs.mkdirSync(OUT, { recursive: true });

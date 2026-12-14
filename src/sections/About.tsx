@@ -1,5 +1,6 @@
 import { about } from '../content/content';
-import { ArchImage, KolamDivider, Sparkle } from '../components/Ornaments';
+import { KolamDivider, Sparkle } from '../components/Ornaments';
+import { Picture } from '../components/Picture';
 
 export function About() {
   return (
@@ -12,7 +13,13 @@ export function About() {
               d="M0 0H100V125H0Z"
             />
           </svg>
-          <ArchImage name={about.image} alt={about.imageAlt} shape="temple" sizes="(min-width: 1024px) 40vw, 90vw" className="about__arch" />
+          <div className="about__mosaic">
+            {about.mosaic.map((m) => (
+              <div key={m.name} className="about__tile" style={{ gridArea: m.area }}>
+                <Picture name={m.name} alt={m.alt} sizes="(min-width: 1024px) 20vw, 45vw" />
+              </div>
+            ))}
+          </div>
           <Sparkle size={28} className="about__spark" />
         </div>
         <div className="about__copy">

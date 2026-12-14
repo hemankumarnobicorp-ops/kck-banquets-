@@ -3657,3 +3657,37 @@ body {
 .footer__place .text-link {
   margin-top: auto;
 }
+
+/* ---------- About: photo mosaic (food and spaces) ---------- */
+.about__mosaic {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    'hall spread spread spread'
+    'hall spread spread spread'
+    'hall prawn prawn biryani'
+    'dining dining fish biryani'
+    'dining dining fish beef';
+  gap: clamp(4px, 0.6vw, 7px);
+  aspect-ratio: 4 / 5;
+}
+.about__tile {
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--linen);
+}
+.about__tile picture,
+.about__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+@media (hover: hover) {
+  .about__tile:hover img {
+    transform: scale(1.05);
+  }
+}

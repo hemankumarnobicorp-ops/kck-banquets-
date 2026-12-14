@@ -70,8 +70,16 @@ export const about = {
     'From our kitchens in Chennai and Bengaluru to Chatti in New York, our journey has taken Kerala\'s flavours to new places. The settings may change, but the thought remains the same: to let people discover the beauty of a cuisine that has so much to tell.',
     'For over a decade, we have brought our love for food to celebrations through KCK Banquets. While Kerala remains close to our roots, our kitchens are ready to create much more. Be it Indian, Asian, Continental or a cuisine of your choice, we bring your preferences to the table with thoughtfully curated menus, shaped around your occasion and brought to life with care.',
   ],
-  image: 'banquets-2',
-  imageAlt: 'A KCK banquet laid out for a celebration',
+  // Mosaic of our food and spaces, cut from the client's collage. area = its place in the grid.
+  mosaic: [
+    { name: 'about-hall', area: 'hall', alt: 'A KCK dining hall lit by hanging glass lights' },
+    { name: 'about-spread', area: 'spread', alt: 'A Kerala feast of appam, stew, curries and pickles' },
+    { name: 'about-prawn', area: 'prawn', alt: 'A grilled prawn served on a slate platter' },
+    { name: 'about-biryani', area: 'biryani', alt: 'Kerala biryani with chutneys' },
+    { name: 'about-dining', area: 'dining', alt: 'A KCK dining room dressed in yellow and marigold for a celebration' },
+    { name: 'about-fishcurry', area: 'fish', alt: 'Tapioca with a red Kerala fish curry' },
+    { name: 'about-beef', area: 'beef', alt: 'Kerala beef roast in a clay pot' },
+  ],
 };
 
 export const chef = {
