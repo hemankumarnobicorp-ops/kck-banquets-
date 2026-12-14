@@ -45,42 +45,52 @@ function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
       document.documentElement.classList.add('motion-ok');
       const splits: SplitText[] = [];
 
+      // Splitting text into lines measures layout, so do it lazily: each block is split only when it
+      // comes within a screen of view, not all at once on page load. Until then it stays hidden.
+      const lazySplit = (el: HTMLElement, vars: SplitText.Vars, animate: (lines: Element[]) => gsap.core.Tween) => {
+        gsap.set(el, { autoAlpha: 0 });
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top bottom+=100%',
+          once: true,
+          onEnter: () => {
+            splits.push(
+              SplitText.create(el, {
+                ...vars,
+                aria: 'none', // whole lines read fine as they are; aria-label on a <p> is not allowed
+                autoSplit: true,
+                onSplit: (self) => {
+                  gsap.set(el, { autoAlpha: 1 });
+                  return animate(self.lines); // returned, so a re-split on resize reverts it first
+                },
+              }),
+            );
+          },
+        });
+      };
+
       q('[data-reveal="lines"]').forEach((el) => {
         if (el.closest('.hero')) return;
-        splits.push(
-          SplitText.create(el, {
-            type: 'lines',
-            aria: 'none', // whole lines read fine as they are; aria-label on a <p> is not allowed
-            mask: 'lines',
-            linesClass: 'split-line',
-            autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 110,
-                duration: 1.15,
-                stagger: 0.08,
-                ease: 'expo.out',
-                scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-              }),
+        lazySplit(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' }, (lines) =>
+          gsap.from(lines, {
+            yPercent: 110,
+            duration: 1.15,
+            stagger: 0.08,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
           }),
         );
       });
 
       q('[data-reveal="para"]').forEach((el) => {
-        splits.push(
-          SplitText.create(el, {
-            type: 'lines',
-            aria: 'none', // whole lines read fine as they are; aria-label on a <p> is not allowed
-            autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                autoAlpha: 0,
-                y: 20,
-                duration: 0.9,
-                stagger: 0.06,
-                ease: 'power3.out',
-                scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-              }),
+        lazySplit(el, { type: 'lines' }, (lines) =>
+          gsap.from(lines, {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.9,
+            stagger: 0.06,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           }),
         );
       });
