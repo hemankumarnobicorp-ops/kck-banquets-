@@ -73,8 +73,15 @@ export const chef = {
 
 // Phrases from the approved copy. Words with filled: true render in solid gold.
 export const marquee = {
-  rowA: [{ text: 'One team. Every occasion.' }, { text: 'A feast to remember', filled: true }],
-  rowB: [{ text: 'Rooted in Kerala', filled: true }, { text: 'Made to be shared' }],
+  // Top row: the cuisines we serve. Bottom row: the three kinds of occasion we cater.
+  rowA: [
+    { text: 'Kerala', filled: true }, { text: 'Indian' }, { text: 'South Indian', filled: true },
+    { text: 'Continental' }, { text: 'Pan-Asian', filled: true },
+  ],
+  rowB: [
+    { text: 'Weddings & Celebrations' }, { text: 'Corporate & Business Events', filled: true },
+    { text: 'Family & Personal Occasions' },
+  ],
 };
 
 export type ServiceGroup = { group: string; options: string[] };
@@ -90,21 +97,21 @@ export const events = {
       icon: 'bridal-showers',
       image: 'banquets-post-6',
       alt: 'A floral wedding aisle lined with marigolds and greenery leading to a decorated stage',
-      tags: ['Engagement Ceremonies', 'Haldi Ceremonies', 'Mehendi Ceremonies', 'Sangeet Celebrations', 'Wedding Ceremonies', 'Wedding Receptions', 'Destination Weddings', 'Anniversary Celebrations'],
+      tags: ['Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Wedding', 'Wedding Receptions', 'Destination Weddings', 'Anniversary Celebrations'],
     },
     {
       title: 'Corporate & Business Events',
       icon: 'corporate-parties',
       image: 'banquets-7',
       alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables',
-      tags: ['Corporate Meetings', 'Conferences', 'Seminars', 'Product Launches', 'Annual Day Celebrations', 'Office Inaugurations', 'Employee Gatherings', 'Client Meetings & Dinners', 'Networking Events', 'Corporate Parties'],
+      tags: ['IT Events', 'Corporate Meetings', 'Conferences', 'Seminars', 'Product Launches', 'Annual Day Celebrations', 'Office Inaugurations', 'Employee Gatherings', 'Client Meetings & Dinners', 'Networking Events', 'Corporate Parties'],
     },
     {
       title: 'Family & Personal Occasions',
       icon: 'housewarming-parties',
       image: 'banquets-post-5',
       alt: 'Brass lamps, rose petals and fanned palm-leaf decorations set out for a celebration',
-      tags: ['Housewarming Ceremonies', 'Birthday Celebrations', 'Baby Showers', 'Naming Ceremonies', 'Cradle Ceremonies', 'Seemantham', 'Ear-Piercing Ceremonies', 'Graduation Celebrations', 'Retirement Gatherings', 'Family Get-Togethers', 'Festive Celebrations', 'Private Dinners'],
+      tags: ['Housewarming', 'Birthday Celebrations', 'Baby Showers', 'Naming Ceremony', 'Cradle Ceremony', 'Ear-Piercing', 'Graduation Celebrations', 'Retirement Gatherings', 'Family Get-Togethers', 'Festive Celebrations', 'Private Dinners'],
     },
   ],
 };
