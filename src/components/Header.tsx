@@ -131,9 +131,11 @@ export function Header() {
           <a href={`mailto:${site.email}`}>
             <Mail size={16} aria-hidden="true" /> {site.email}
           </a>
-          <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">
-            <MapPin size={16} aria-hidden="true" /> Haddows Road, Nungambakkam
-          </a>
+          {site.addresses.map((a) => (
+            <a key={a.city} href={a.mapsUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin size={16} aria-hidden="true" /> {a.short}, {a.city}
+            </a>
+          ))}
           <div className="menu__socials">
             {site.socials.map((s) => (
               <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Catering on ${s.label}`}>

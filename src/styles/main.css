@@ -3617,3 +3617,19 @@ label {
 .field .place__type {
   margin-top: 0.75rem;
 }
+
+/* No joined letter pairs (fl, fi, ff): in the display serifs "fl" fused into one shape and misread. */
+body {
+  font-variant-ligatures: no-common-ligatures;
+}
+
+/* Footer: one block per location (Chennai, Bengaluru) */
+.footer__place + .footer__place {
+  margin-top: 1.5rem;
+}
+.footer__city {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ivory);
+}

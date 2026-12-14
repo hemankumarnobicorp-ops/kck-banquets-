@@ -7,12 +7,25 @@
 export const site = {
   name: 'KCK Catering',
   parent: 'Kappa Chakka Kandhari',
-  address: {
-    lines: ['10, Haddows Road, Opp. Shastri Bhavan,', 'Thousand Lights West, Nungambakkam,', 'Chennai – 600006'],
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('KCK Banquets, 10 Haddows Road, Nungambakkam, Chennai 600006'),
-  },
+  // Our two locations, shown together in the footer. The first is the main one (menu link, search listing).
+  addresses: [
+    {
+      city: 'Chennai',
+      short: 'Haddows Road, Nungambakkam',
+      lines: ['10, Haddows Road, Opp. Shastri Bhavan,', 'Thousand Lights West, Nungambakkam,', 'Chennai – 600006'],
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('KCK Banquets, 10 Haddows Road, Nungambakkam, Chennai 600006'),
+    },
+    {
+      city: 'Bengaluru',
+      short: '18th Main Road, Koramangala',
+      lines: ['438, 18th Main Road, 6th Block,', 'Koramangala, Bengaluru,', 'Karnataka – 560095'],
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('438, 18th Main Rd, 6th Block, Koramangala, Bengaluru, Karnataka 560095'),
+    },
+  ],
   // KCK phone and WhatsApp number.
   phone: { display: '+91 96006 41010', href: 'tel:+919600641010' },
   whatsapp: 'https://wa.me/919600641010?text=' + encodeURIComponent('Hello KCK Catering, I would like to plan an event.'),

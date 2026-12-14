@@ -1,28 +1,13 @@
 import { useRef } from 'react';
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { footer, nav, site } from '../content/content';
-import { useGsap } from '../lib/hooks';
-import { MQ, gsap, scrollToHash } from '../lib/motion';
+import { scrollToHash } from '../lib/motion';
 import { Picture } from '../components/Picture';
 import { InstagramIcon } from '../components/Icons';
 import { SparkleRule } from '../components/Ornaments';
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
-
-  useGsap(root, (mm, el) => {
-    mm.add(MQ.motion, () => {
-      gsap.fromTo(
-        el.querySelector('.wordmark__fill'),
-        { clipPath: 'inset(0 100% 0 0)' },
-        {
-          clipPath: 'inset(0 0% 0 0)',
-          ease: 'none',
-          scrollTrigger: { trigger: el.querySelector('.wordmark'), start: 'top 95%', end: 'bottom 75%', scrub: true },
-        },
-      );
-    });
-  });
 
   const links = [...nav.left, ...nav.right];
 
@@ -37,14 +22,20 @@ export function Footer() {
 
           <div className="footer__col">
             <h2 className="footer__label">Visit</h2>
-            <address>
-              {site.address.lines.map((l) => (
-                <span key={l}>{l}</span>
-              ))}
-            </address>
-            <a className="text-link text-link--dark" href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">
-              <MapPin size={16} aria-hidden="true" /> Get directions <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            {site.addresses.map((a) => (
+              <div key={a.city} className="footer__place">
+                <h3 className="footer__city">{a.city}</h3>
+                <address>
+                  {a.lines.map((l) => (
+                    <span key={l}>{l}</span>
+                  ))}
+                </address>
+                <a className="text-link text-link--dark" href={a.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  <MapPin size={16} aria-hidden="true" /> Get directions<span className="visually-hidden"> to our {a.city} location</span>{' '}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            ))}
           </div>
 
           <div className="footer__col">
@@ -83,11 +74,6 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-      </div>
-
-      <div className="wordmark" aria-hidden="true">
-        <span className="wordmark__outline">{footer.wordmark}</span>
-        <span className="wordmark__fill">{footer.wordmark}</span>
       </div>
 
       <div className="container">
