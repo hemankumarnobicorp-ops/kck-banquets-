@@ -3612,3 +3612,8 @@ label {
   height: 1px;
   overflow: hidden;
 }
+
+/* ---------- Event location: typing box under the state list ---------- */
+.field .place__type {
+  margin-top: 0.75rem;
+}

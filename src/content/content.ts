@@ -41,10 +41,10 @@ export const hero = {
   headline: {
     lead: 'The best part of every celebration?',
     accent: 'The food.',
-    tail: 'Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
+    tail: 'Signature catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   },
   plain:
-    'The best part of every celebration? The food. Premium catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
+    'The best part of every celebration? The food. Signature catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
   secondaryCta: { label: 'See our work', href: '#gallery' },
 };
@@ -117,11 +117,7 @@ export const cuisines = {
   heading: 'A world of flavours.',
   accent: 'One KCK experience.',
   body: 'From the soulful flavours of Kerala to a wide range of culinary traditions, our menus are thoughtfully curated to suit your occasion, preferences and guests.',
-  list: [
-    'Kerala', 'Tamil Nadu', 'Andhra', 'Karnataka', 'Punjabi', 'Mughlai', 'Rajasthani', 'Gujarati', 'Maharashtrian',
-    'Chinese', 'Thai', 'Japanese', 'Pan-Asian', 'Italian', 'French', 'Continental', 'Mediterranean', 'Lebanese',
-    'Arabic', 'Fusion Cuisine', 'Customised Menus',
-  ],
+  list: ['Kerala', 'Indian', 'South Indian', 'Continental', 'Pan-Asian'],
 };
 
 // "More than just catering": the services carousel (section id stays #approach).
@@ -237,6 +233,12 @@ export const faq = {
     { q: 'How far in advance should I book?', a: 'We recommend enquiring early so our team has enough time to plan your menu and arrangements.' },
   ],
 };
+
+/** States offered as quick picks for the event location; anything else is typed in. */
+export const locationStates = [
+  'Tamil Nadu', 'Kerala', 'Karnataka', 'Andhra Pradesh', 'Telangana',
+  'Maharashtra', 'Goa', 'Gujarat', 'Rajasthan', 'Punjab',
+];
 
 export const enquiry = {
   eyebrow: 'Contact us',

@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
-import { enquiry, serviceGroups } from '../content/content';
+import { enquiry, locationStates, serviceGroups } from '../content/content';
 import { isValidIndianPhone, sendEnquiry } from '../lib/enquiry';
 import { MagneticButton } from './MagneticButton';
 import { Sparkle } from './Ornaments';
@@ -25,10 +25,13 @@ function validate(v: Values): Partial<Record<Field, string>> {
   else if (!isValidIndianPhone(v.phone)) e.phone = 'Enter a 10-digit Indian mobile number, e.g. 98765 43210.';
   if (!v.guests.trim()) e.guests = 'Enter the approximate number of guests.';
   else if (!/^\d+$/.test(v.guests.trim()) || Number(v.guests) < 1) e.guests = 'Enter a whole number of guests.';
-  if (!v.location.trim()) e.location = 'Enter where the event will be held.';
+  if (!v.location.trim()) e.location = 'Choose the state, or type where the event will be held.';
   if (!v.service) e.service = 'Choose the occasion you’re planning.';
   return e;
 }
+
+/** Dropdown value that swaps the state list for a typing box. */
+const OTHER = '__other__';
 
 /** Shared enquiry form: used in the Enquire section and the Quick Enquiry slide-over. */
 export function EnquiryForm({ preset, compact = false, onSent }: { preset?: string; compact?: boolean; onSent?: () => void }) {
@@ -38,6 +41,7 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [serverMsg, setServerMsg] = useState('');
+  const [typingPlace, setTypingPlace] = useState(false); // "Type another state" chosen
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -84,6 +88,7 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
       setServerMsg(msg);
       setStatus('sent');
       setValues({ ...empty });
+      setTypingPlace(false);
       setTouched({});
       onSent?.();
       requestAnimationFrame(() => successRef.current?.focus());
@@ -162,10 +167,45 @@ export function EnquiryForm({ preset, compact = false, onSent }: { preset?: stri
           {err('guests')}
         </div>
         <div className="field">
-          <label htmlFor={id('location')}>
+          <label htmlFor={id('place')}>
             Event Location <span aria-hidden="true">*</span>
           </label>
-          <input {...fieldProps('location')} type="text" autoComplete="address-level2" required />
+          <div className="select">
+            <select
+              id={id('place')}
+              value={typingPlace ? OTHER : values.location}
+              onChange={(e) => {
+                const other = e.target.value === OTHER;
+                setTypingPlace(other);
+                setValues((v) => ({ ...v, location: other ? '' : e.target.value }));
+                if (other) requestAnimationFrame(() => document.getElementById(id('location'))?.focus());
+              }}
+              onBlur={blur('location')}
+              aria-invalid={showErr('location') && !typingPlace ? true : undefined}
+              aria-describedby={showErr('location') && !typingPlace ? id('location-err') : undefined}
+              required
+            >
+              <option value="" disabled>
+                Choose a state
+              </option>
+              {locationStates.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+              <option value={OTHER}>Other state (type it)</option>
+            </select>
+          </div>
+          {typingPlace && (
+            <input
+              {...fieldProps('location')}
+              type="text"
+              autoComplete="address-level1"
+              placeholder="Type your state, e.g. West Bengal"
+              aria-label="Type the state where the event will be held"
+              className="place__type"
+            />
+          )}
           {err('location')}
         </div>
         <div className="field field--full">
