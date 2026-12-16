@@ -32,7 +32,7 @@ const config = {
   'step-drinks': { kind: 'photo', widths: [480, 800, 1200] },
   'step-desserts': { kind: 'photo', widths: [480, 800, 1200] },
   'kck-logo': { kind: 'art', widths: [260, 517] },
-  'kck-gourmet-catering-logo': { kind: 'art', widths: [160, 320, 480, 800], trim: true },
+  'kck-caterers-logo': { kind: 'art', widths: [160, 320, 480, 800], trim: true },
   'bridal-showers': { kind: 'art', widths: [171] },
   'corporate-parties': { kind: 'art', widths: [213] },
   'housewarming-parties': { kind: 'art', widths: [198] },
@@ -102,11 +102,11 @@ for (const file of fs.readdirSync(SRC)) {
 // Open Graph image
 await sharp(path.join(SRC, 'banquet-hero.jpeg')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true }).toFile('public/og-image.jpg');
 // Home-screen icon from the medallion logo
-await sharp(path.join(SRC, 'kck-gourmet-catering-logo.png'), { limitInputPixels: false })
+await sharp(path.join(SRC, 'kck-caterers-logo.png'), { limitInputPixels: false })
   .trim({ threshold: 1 })
   .resize(180, 180, { fit: 'contain', background: { r: 244, g: 234, b: 219, alpha: 1 } })
   .png()
-  .toFile('public/apple-touch-icon.png');
+  .toFile('public/kck-caterers-icon.png');
 
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
 console.log('Wrote', MANIFEST);
