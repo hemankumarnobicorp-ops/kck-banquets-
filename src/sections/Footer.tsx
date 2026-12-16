@@ -72,7 +72,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`KCK Catering on ${s.label}`}
+                  aria-label={`KCK Caterers on ${s.label}`}
                 >
                   <InstagramIcon size={20} />
                 </a>

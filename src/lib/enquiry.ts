@@ -25,7 +25,7 @@ function formatDate(iso: string) {
 
 export function enquiryText(p: EnquiryPayload) {
   const lines = [
-    'Hello KCK Catering, I would like to enquire about an event.',
+    'Hello KCK Caterers, I would like to enquire about an event.',
     '',
     `Name: ${p.name}`,
     `Phone: ${p.phone}`,

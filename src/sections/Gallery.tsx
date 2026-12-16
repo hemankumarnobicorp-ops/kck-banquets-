@@ -27,7 +27,7 @@ const ARC = (28 * 0.6 * Math.PI) / 180; // widest bend at the edges, in radians
 const DRIFT = 14; // px per second of idle drift
 const FRICTION = 0.92; // per 60fps frame, for throws
 const mod = (a: number, n: number) => ((a % n) + n) % n;
-const baseSize = (w: number) => (w < 600 ? 150 : w < 1024 ? 190 : 230);
+const baseSize = (w: number) => (w < 600 ? 190 : w < 1024 ? 210 : 240);
 
 export function Gallery() {
   const [lightbox, setLightbox] = useState(-1);

@@ -1,6 +1,6 @@
-# KCK Catering website
+# KCK Caterers website
 
-Single-page site for KCK Catering, Nungambakkam, Chennai. Built with Vite, React and TypeScript; motion by GSAP and Lenis; hosted on Netlify.
+Single-page site for KCK Caterers, Nungambakkam, Chennai. Built with Vite, React and TypeScript; motion by GSAP and Lenis; hosted on Netlify.
 
 ## Run it
 
@@ -55,7 +55,7 @@ To change wording, edit `src/content/content.ts`. To replace a photo, put the ne
 ## To confirm with the client
 
 - **Instagram:** still links to `instagram.com/kckbanquets`; update if the handle changes.
-- **Google Maps:** "Get directions" searches for the old "KCK Catering" listing until it is renamed.
+- **Google Maps:** "Get directions" searches for the old "KCK Caterers" listing until it is renamed.
 - **Privacy Policy / Terms of Service:** pages do not exist yet (links point to `#`).
 - **Stats** for the "When…" section and FAQ answers on capacity, parking, pricing, décor and alcohol (commented out in `content.ts`).
 

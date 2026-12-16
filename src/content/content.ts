@@ -1,11 +1,11 @@
 /**
- * KCK Catering: all site copy lives here so it can be edited in one place.
+ * KCK Caterers: all site copy lives here so it can be edited in one place.
  * Home page copy is the client-approved text (Dec 2026). Awards, gallery titles and contact
  * details come from the current site.
  */
 
 export const site = {
-  name: 'KCK Catering',
+  name: 'KCK Caterers',
   parent: 'Kappa Chakka Kandhari',
   // Our two locations, shown side by side in the footer: Bengaluru first, then Chennai.
   addresses: [
@@ -28,7 +28,7 @@ export const site = {
   ],
   // KCK phone and WhatsApp number.
   phone: { display: '+91 96006 41010', href: 'tel:+919600641010' },
-  whatsapp: 'https://wa.me/919600641010?text=' + encodeURIComponent('Hello KCK Catering, I would like to plan an event.'),
+  whatsapp: 'https://wa.me/919600641010?text=' + encodeURIComponent('Hello KCK Caterers, I would like to plan an event.'),
   email: 'events@kappachakkakandhari.com',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/kckbanquets', icon: 'instagram' as const },
@@ -87,7 +87,7 @@ export const chef = {
   paragraphs: [
     'Every culinary journey has a story. For Chef Regi Mathew, some of his earliest inspirations came from his Ammachi and the food he grew up around. Those memories stayed with him, shaping the way he sees food — not merely as something to cook, but as something that carries stories, traditions and a sense of home.',
     "With over three decades in hospitality, Chef Regi has travelled through Kerala's homes and traditional kitchens, discovering recipes and stories passed down through generations. This curiosity shaped the food at Kappa Chakka Kandhari and continues through Chatti in New York.",
-    'At KCK Catering, Chef Regi brings his experience and culinary perspective to every occasion. From understanding your preferences to shaping a menu around your celebration, he ensures every detail is thoughtfully considered. Whether you have a cuisine in mind or a menu of your own to imagine, his culinary vision helps bring it to your table.',
+    'At KCK Caterers, Chef Regi brings his experience and culinary perspective to every occasion. From understanding your preferences to shaping a menu around your celebration, he ensures every detail is thoughtfully considered. Whether you have a cuisine in mind or a menu of your own to imagine, his culinary vision helps bring it to your table.',
   ],
   imageAlt: 'Chef Regi Mathew standing beside a long banquet table set beneath the trees',
 };
@@ -257,7 +257,7 @@ export const faq = {
   eyebrow: 'Questions',
   heading: 'Frequently asked questions',
   items: [
-    { q: 'What types of events does KCK Catering cater to?', a: 'We cater to weddings, family celebrations, corporate events and a wide range of special occasions.' },
+    { q: 'What types of events does KCK Caterers cater to?', a: 'We cater to weddings, family celebrations, corporate events and a wide range of special occasions.' },
     { q: 'Can I customise the menu for my event?', a: 'Yes. Our team can help curate a menu based on your preferences, occasion and guest requirements.' },
     { q: 'What cuisines do you offer?', a: 'We offer a range of culinary options, with Kerala cuisine at the heart of our food philosophy.' },
     { q: 'Do you provide live food counters?', a: 'Yes, live food counters can be arranged based on your event requirements and menu selection.' },
@@ -284,8 +284,8 @@ export const enquiry = {
 };
 
 export const footer = {
-  wordmark: 'KCK Catering',
-  copyright: '© 2026 KCK Catering. All rights reserved.',
+  wordmark: 'KCK Caterers',
+  copyright: '© 2026 KCK Caterers. All rights reserved.',
   // TODO: Privacy Policy and Terms of Service link to "#" on the current site; add real pages.
   legal: [
     { label: 'Privacy Policy', href: '#' },

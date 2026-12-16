@@ -23,13 +23,13 @@ function NavLink({ href, label, onNavigate }: { href: string; label: string; onN
   );
 }
 
-/** The KCK Catering logo, centred at the top; links back to the top of the page. */
+/** The KCK Caterers logo, centred at the top; links back to the top of the page. */
 function Medallion() {
   return (
     <a
       href="#top"
       className="medallion"
-      aria-label="KCK Catering, back to top"
+      aria-label="KCK Caterers, back to top"
       onClick={(e) => {
         e.preventDefault();
         scrollToHash('#top');
@@ -138,7 +138,7 @@ export function Header() {
           ))}
           <div className="menu__socials">
             {site.socials.map((s) => (
-              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Catering on ${s.label}`}>
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`KCK Caterers on ${s.label}`}>
                 <InstagramIcon size={20} />
               </a>
             ))}

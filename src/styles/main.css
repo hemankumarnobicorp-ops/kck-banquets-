@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KCK Catering: global styles. Tokens live in tokens.css.
+   KCK Caterers: global styles. Tokens live in tokens.css.
    ========================================================================== */
 
 /* ---------- Reset ---------- */
@@ -3631,5 +3631,28 @@ body {
   .gallery-wall__hint {
     top: 1rem;
     bottom: auto;
+  }
+}
+
+/* Gallery: "moments we've hosted" as a smaller line under the heading; readable tile captions. */
+.gallery-wall .section-heading .script-accent {
+  display: block; /* on its own line, under "Gallery" */
+  margin-top: 0.15em;
+  font-size: 0.55em;
+}
+.gtile__cap {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.gtile__tag {
+  font-size: 0.8125rem;
+}
+@media (max-width: 599px) {
+  .gtile__cap {
+    font-size: 0.8125rem;
+  }
+  .gtile__tag {
+    font-size: 0.75rem;
   }
 }
