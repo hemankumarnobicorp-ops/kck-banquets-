@@ -1,3 +1,4 @@
+import { sentences } from '../lib/text';
 import { about } from '../content/content';
 import { KolamDivider, Sparkle } from '../components/Ornaments';
 import { Picture } from '../components/Picture';
@@ -28,7 +29,11 @@ export function About() {
           </h2>
           {about.paragraphs.map((p) => (
             <p key={p.slice(0, 20)} className="lead-text" data-reveal="para">
-              {p}
+              {sentences(p).map((line) => (
+                <span key={line} className="sentence">
+                  {line}
+                </span>
+              ))}
             </p>
           ))}
         </div>

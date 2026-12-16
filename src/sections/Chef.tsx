@@ -1,3 +1,4 @@
+import { sentences } from '../lib/text';
 import { chef } from '../content/content';
 import { ArchImage, Sparkle } from '../components/Ornaments';
 
@@ -21,7 +22,11 @@ export function Chef() {
           </h2>
           {chef.paragraphs.map((p) => (
             <p key={p.slice(0, 20)} className="lead-text" data-reveal="para">
-              {p}
+              {sentences(p).map((line) => (
+                <span key={line} className="sentence">
+                  {line}
+                </span>
+              ))}
             </p>
           ))}
         </div>

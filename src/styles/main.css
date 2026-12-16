@@ -987,7 +987,7 @@ html.motion-ok main > .hero {
 }
 .about__copy .lead-text:first-of-type {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 350;
   line-height: 1.42;
   color: var(--ink);
@@ -3655,4 +3655,21 @@ body {
   .gtile__tag {
     font-size: 0.75rem;
   }
+}
+
+/* About and chef copy: each sentence starts on its own line, a touch smaller so the blocks stay compact. */
+.lead-text .sentence {
+  display: block;
+}
+.lead-text .sentence + .sentence {
+  margin-top: 0.35em;
+}
+.about__copy .lead-text,
+.about--chef .lead-text {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  line-height: 1.6;
+}
+.about__copy .lead-text:first-of-type {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
 }

@@ -54,10 +54,10 @@ export const hero = {
   headline: {
     lead: 'The best part of every celebration?',
     accent: 'The food.',
-    tail: 'Signature catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
+    tail: 'Signature catering, bringing exceptional food and thoughtful hospitality to every occasion.',
   },
   plain:
-    'The best part of every celebration? The food. Signature catering by Kappa Chakka Kandhari, bringing exceptional food and thoughtful hospitality to every occasion.',
+    'The best part of every celebration? The food. Signature catering, bringing exceptional food and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
   secondaryCta: { label: 'View our celebrations', href: '#gallery' },
 };
@@ -100,8 +100,8 @@ export const marquee = {
     { text: 'Continental' }, { text: 'Pan-Asian', filled: true },
   ],
   rowB: [
-    { text: 'Weddings & Celebrations' }, { text: 'Corporate & Business Events', filled: true },
-    { text: 'Family & Personal Occasions' },
+    { text: 'Wedding Caterers' }, { text: 'Corporate Events', filled: true },
+    { text: 'Family Occasions' },
   ],
 };
 
