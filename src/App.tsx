@@ -83,6 +83,20 @@ function useScrollChoreography(main: React.RefObject<HTMLElement | null>) {
       });
 
       q('[data-reveal="para"]').forEach((el) => {
+        // Copy already set one sentence per line: animate the sentences as they are, so the
+        // browser's balanced line breaks and kept-together names survive (SplitText would redo them).
+        const sentenceEls = el.querySelectorAll('.sentence');
+        if (sentenceEls.length) {
+          gsap.from(sentenceEls, {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.9,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          });
+          return;
+        }
         lazySplit(el, { type: 'lines' }, (lines) =>
           gsap.from(lines, {
             autoAlpha: 0,

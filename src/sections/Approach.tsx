@@ -1,3 +1,4 @@
+import { Sentences } from '../components/Sentences';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CakeSlice, ChevronLeft, ChevronRight, ConciergeBell, Flame, Flower2, GlassWater, UtensilsCrossed } from 'lucide-react';
 import { approach } from '../content/content';
@@ -196,7 +197,7 @@ export function Approach() {
           {approach.heading}
         </h2>
         <p className="approach__intro" data-reveal="para">
-          {approach.intro}
+          <Sentences text={approach.intro} />
         </p>
       </div>
 

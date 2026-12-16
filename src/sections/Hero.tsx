@@ -1,3 +1,4 @@
+import { keepNames } from '../lib/text';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Pause, Play } from 'lucide-react';
 import { awards, hero } from '../content/content';
@@ -175,7 +176,7 @@ export function Hero() {
             {hero.headline.lead} <span className="script-accent">{hero.headline.accent}</span>
           </span>
           <span className="hero__title-tail">
-            {hero.headline.tail}
+            {keepNames(hero.headline.tail)}
           </span>
         </h1>
         <div className="hero__actions">

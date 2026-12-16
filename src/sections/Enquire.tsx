@@ -1,3 +1,4 @@
+import { Sentences } from '../components/Sentences';
 import { Mail, Phone } from 'lucide-react';
 import { enquiry, site } from '../content/content';
 import { EnquiryForm } from '../components/EnquiryForm';
@@ -16,7 +17,7 @@ export function Enquire() {
               {enquiry.heading} <Sparkle size={36} className="enquire__spark" />
             </h2>
             <p className="lead-text" data-reveal="para">
-              {enquiry.sub}
+              <Sentences text={enquiry.sub} />
             </p>
             <ul className="enquire__direct" data-reveal="stagger">
               <li>

@@ -1,3 +1,4 @@
+import { Sentences } from '../components/Sentences';
 import { events, serviceGroups } from '../content/content';
 import { useEnquiry } from '../components/EnquiryContext';
 import { Picture } from '../components/Picture';
@@ -27,7 +28,7 @@ export function Events() {
       <div className="container">
         <SectionHeading title={events.heading} id="events-title" className="events__heading" />
         <p className="events__intro" data-reveal="para">
-          {events.intro}
+          <Sentences text={events.intro} />
         </p>
         <p className="events__hint" data-reveal="fade">
           Choose an occasion to start an enquiry for it.

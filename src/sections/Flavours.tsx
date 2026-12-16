@@ -1,3 +1,4 @@
+import { Sentences } from '../components/Sentences';
 import { cuisines } from '../content/content';
 import { SectionHeading } from '../components/SectionHeading';
 
@@ -8,7 +9,7 @@ export function Cuisines() {
       <div className="container cuisines__inner">
         <SectionHeading title={cuisines.heading} accent={cuisines.accent} id="cuisines-title" />
         <p className="lead-text cuisines__body" data-reveal="para">
-          {cuisines.body}
+          <Sentences text={cuisines.body} />
         </p>
         <ul className="cuisines__list" aria-label="Cuisines we serve" data-reveal="fade">
           {cuisines.list.map((c) => (

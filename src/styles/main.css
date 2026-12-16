@@ -3658,10 +3658,10 @@ body {
 }
 
 /* About and chef copy: each sentence starts on its own line, a touch smaller so the blocks stay compact. */
-.lead-text .sentence {
+.sentence {
   display: block;
 }
-.lead-text .sentence + .sentence {
+.sentence + .sentence {
   margin-top: 0.35em;
 }
 .about__copy .lead-text,
@@ -3672,4 +3672,21 @@ body {
 .about__copy .lead-text:first-of-type {
   font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   line-height: 1.4;
+}
+
+/* Even line breaks: no single word left alone on the last line, and sentence lines of similar length. */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+.sentence,
+.hero__title-tail,
+.section-heading p {
+  text-wrap: balance;
+}
+.about__copy .lead-text,
+.about--chef .lead-text {
+  max-width: 54ch;
+  margin-inline: auto;
 }
