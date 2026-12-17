@@ -29,6 +29,14 @@ const config = {
   'banquets-7': { kind: 'photo', widths: [600, 1000, 1600, 2000] },
   'step-consultation': { kind: 'photo', widths: [480, 800, 1200] },
   'step-menu': { kind: 'photo', widths: [480, 800, 1200] },
+  // KCK's own event photos (garden wedding, sadya service).
+  'kck-sadya-hall': { kind: 'photo', widths: [480, 960] },
+  'kck-sadya-guests': { kind: 'photo', widths: [480, 960] },
+  'kck-cake-cutting': { kind: 'photo', widths: [480, 960] },
+  'kck-sadya-service': { kind: 'photo', widths: [480, 960] },
+  'kck-garden-buffet': { kind: 'photo', widths: [480, 960] },
+  'kck-kathakali': { kind: 'photo', widths: [480, 960] },
+  'kck-garden-lounge': { kind: 'photo', widths: [480, 960] },
   // Service cards: premium Pexels photos (free licence).
   'svc-buffet': { kind: 'photo', widths: [480, 800, 1200] },
   'svc-decor': { kind: 'photo', widths: [480, 800, 1200] },

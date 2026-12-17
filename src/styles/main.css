@@ -3724,3 +3724,11 @@ body::-webkit-scrollbar {
   font-weight: 500;
   color: var(--ink);
 }
+
+/* Gallery tiles: photos only, no title or tag underneath. */
+.gtile__cap {
+  display: none;
+}
+.gtile {
+  gap: 0;
+}

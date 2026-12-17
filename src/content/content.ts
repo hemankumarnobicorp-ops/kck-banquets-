@@ -128,8 +128,8 @@ export const events = {
     {
       title: 'Family Occasions',
       icon: 'housewarming-parties',
-      image: 'banquets-post-5',
-      alt: 'Brass lamps, rose petals and fanned palm-leaf decorations set out for a celebration',
+      image: 'kck-sadya-hall',
+      alt: 'Guests at long tables sharing a Kerala sadya on banana leaves under a decorated pavilion',
       tags: ['Housewarming', 'Birthday Celebrations', 'Baby Showers', 'Naming Ceremony', 'Cradle Ceremony', 'Ear-Piercing', 'Graduation Celebrations', 'Retirement Gatherings', 'Family Get-Togethers', 'Festive Celebrations', 'Private Dinners'],
     },
   ],
@@ -196,7 +196,7 @@ export const approach = {
       imageAlt: 'A server in white gloves setting a reception table'
     },
     {
-      title: 'Add-on Dining & Venue Setup',
+      title: 'Dining & Venue Setup',
       body: 'Extra dining touches and a venue set up to suit your celebration.',
       icon: 'venue',
       image: 'step-venue',
@@ -246,6 +246,12 @@ export const gallery = {
   accent: 'moments we’ve hosted',
   images: [
     { image: 'banquets-7', tag: 'Venue', title: 'Canopy of Lights', alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables' },
+    { image: 'kck-garden-lounge', tag: 'Décor', title: 'Garden Lounge', alt: 'A garden lounge with purple umbrellas, floor cushions, rugs and flowers on the lawn' },
+    { image: 'kck-sadya-service', tag: 'Service', title: 'Serving the Sadya', alt: 'KCK staff serving rice to guests seated at a banana-leaf sadya' },
+    { image: 'kck-kathakali', tag: 'Venue', title: 'An Evening Performance', alt: 'A Kathakali performer on stage under a lit tree hung with blue and purple drapes' },
+    { image: 'kck-garden-buffet', tag: 'Buffet', title: 'Garden Buffet', alt: 'Guests at a KCK buffet and tea counter on a garden lawn' },
+    { image: 'kck-cake-cutting', tag: 'Wedding', title: 'The Cake Moment', alt: 'A couple cutting their wedding cake beside a brass candelabra and flowers' },
+    { image: 'kck-sadya-guests', tag: 'Feast', title: 'A Shared Feast', alt: 'Guests enjoying a banana-leaf sadya at long tables' },
     { image: 'event-guests-dining', tag: 'Guests', title: 'A Full House', alt: 'Guests seated at long tables, dining together at a KCK event' },
     { image: 'banquets-post-6', tag: 'Décor', title: 'Marigold Aisle', alt: 'A floral wedding aisle lined with marigolds leading to a decorated stage' },
     { image: 'onam-sadya', tag: 'Feast', title: 'The Onam Sadya', alt: 'A traditional Onam sadya served on a banana leaf with rice, curries and payasam' },

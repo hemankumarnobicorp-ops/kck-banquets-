@@ -471,6 +471,20 @@
       "png"
     ]
   },
+  "kck-cake-cutting": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
   "kck-caterers-logo": {
     "width": 1513,
     "height": 2000,
@@ -486,6 +500,48 @@
       "png"
     ]
   },
+  "kck-garden-buffet": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "kck-garden-lounge": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "kck-kathakali": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
   "kck-logo": {
     "width": 517,
     "height": 291,
@@ -497,6 +553,48 @@
     "formats": [
       "webp",
       "png"
+    ]
+  },
+  "kck-sadya-guests": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "kck-sadya-hall": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "kck-sadya-service": {
+    "width": 960,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      960
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
     ]
   },
   "ndtv-award": {
