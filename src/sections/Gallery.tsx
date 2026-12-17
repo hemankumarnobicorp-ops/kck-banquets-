@@ -40,6 +40,9 @@ export function Gallery() {
     const plane = planeRef.current;
     if (!stage || !plane) return;
     const reduce = prefersReducedMotion();
+    // Phones and tablets: a flat wall (no curve or tilt), no idle drift, and tiles redrawn only when the
+    // wall actually moves. This keeps scrolling past the gallery smooth on slower devices.
+    const lite = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 
     let W = 0;
     let H = 0;
@@ -91,10 +94,13 @@ export function Gallery() {
     };
 
     let lastSize = -1;
+    let drawn = { ox: NaN, oy: NaN, s: NaN };
     const draw = () => {
       const s = size;
       const ox = off.x + par.x;
       const oy = off.y + par.y;
+      if (Math.abs(ox - drawn.ox) < 0.05 && Math.abs(oy - drawn.oy) < 0.05 && s === drawn.s) return; // nothing moved
+      drawn = { ox, oy, s };
       const sx = Math.floor(-ox / s) - 1;
       const sy = Math.floor(-oy / s) - 1;
       const R = W / (2 * Math.sin(ARC));
@@ -116,6 +122,14 @@ export function Gallery() {
           }
           const left = gx * s + ox;
           const top = gy * s + oy;
+          if (lite) {
+            t.el.style.transform = `translate3d(${left.toFixed(1)}px,${top.toFixed(1)}px,0)`;
+            if (sizeChanged) {
+              t.el.style.width = `${s}px`;
+              t.el.style.height = `${s}px`;
+            }
+            continue;
+          }
           const dx = Math.max(-1.2, Math.min(1.2, (left + s / 2 - W / 2) / (W / 2)));
           const a = dx * ARC;
           const z = R * (1 - Math.cos(a));
@@ -239,9 +253,9 @@ export function Gallery() {
         vel.y *= f;
         if (Math.abs(vel.x) < 4) vel.x = 0;
         if (Math.abs(vel.y) < 4) vel.y = 0;
-        if (!reduce && !pressing && !vel.x && !vel.y) off.x -= DRIFT * dt;
+        if (!reduce && !lite && !pressing && !vel.x && !vel.y) off.x -= DRIFT * dt;
       }
-      if (!reduce) {
+      if (!reduce && !lite) {
         par.x += (parGoal.x - par.x) * 0.12;
         par.y += (parGoal.y - par.y) * 0.12;
       }
@@ -272,6 +286,7 @@ export function Gallery() {
     const ro = new ResizeObserver(() => {
       build();
       lastSize = -1;
+      drawn = { ox: NaN, oy: NaN, s: NaN }; // force a full redraw after a resize
       draw();
     });
     ro.observe(stage);

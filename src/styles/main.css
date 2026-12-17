@@ -3795,3 +3795,77 @@ body::-webkit-scrollbar {
     0 3px 6px rgb(0 0 0 / 0.3);
   transition-duration: 0.08s;
 }
+
+/* ---------- Phones: larger, clearer text and calmer alignment ----------
+   Body copy goes up a step, small labels never drop below ~14px, long paragraphs read
+   left-aligned (easier to follow than centred blocks), and the side margins get a little room. */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+  }
+  body {
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+  }
+  .lead-text,
+  .about__copy .lead-text,
+  .about--chef .lead-text,
+  .events__intro,
+  .approach__intro,
+  .cuisines__body,
+  .faq-card__a,
+  .hero__title-tail {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  /* long reading blocks: left-aligned, full width */
+  .about__copy .lead-text,
+  .about--chef .lead-text,
+  .faq-card__a {
+    text-align: left;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .about__copy .sentence,
+  .about--chef .sentence {
+    text-wrap: pretty;
+  }
+  /* small supporting text */
+  .glass-card__text,
+  .recognition__detail,
+  .footer__contact,
+  .footer__col address,
+  .footer__bottom p,
+  .footer__bottom a,
+  .field label,
+  .field__optional,
+  .form__required,
+  .gallery-wall__hint {
+    font-size: 0.9375rem; /* 15px */
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem; /* 16px also stops iPhones zooming in on tap */
+  }
+  .btn__label {
+    font-size: 0.9375rem;
+  }
+  .event-card__tags .tag {
+    min-height: 38px;
+    padding: 0 0.9rem;
+    font-size: 0.8125rem; /* 13px */
+  }
+  .recognition__name {
+    font-size: 1.125rem;
+  }
+}
+/* Phones/tablets: the gallery wall is flat, so drop the 3D perspective context. */
+@media (max-width: 767px), (pointer: coarse) {
+  .gallery-wall__stage {
+    perspective: none;
+  }
+  .gallery-wall__plane {
+    transform-style: flat;
+  }
+}

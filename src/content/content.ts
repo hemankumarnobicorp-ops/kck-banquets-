@@ -243,7 +243,7 @@ export const awards = {
 export const gallery = {
   eyebrow: 'Gallery',
   heading: 'Gallery',
-  accent: 'moments we’ve hosted',
+  accent: 'Every table tells a story. Here’s a glimpse of ours.',
   images: [
     { image: 'banquets-7', tag: 'Venue', title: 'Canopy of Lights', alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables' },
     { image: 'kck-garden-lounge', tag: 'Décor', title: 'Garden Lounge', alt: 'A garden lounge with purple umbrellas, floor cushions, rugs and flowers on the lawn' },
