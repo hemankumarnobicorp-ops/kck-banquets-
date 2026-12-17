@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Sentences } from '../components/Sentences';
 import { events, serviceGroups } from '../content/content';
 import { useEnquiry } from '../components/EnquiryContext';
@@ -19,9 +20,12 @@ function serviceValue(group: string, tag: string) {
  */
 /** Occasions a folded (narrow) desktop card shows before "+N more". */
 const PREVIEW = 3;
+/** Occasions a card shows on phones and tablets before "Show more". */
+const MOBILE_PREVIEW = 4;
 
 export function Events() {
   const { openEnquiry } = useEnquiry();
+  const [open, setOpen] = useState<Record<string, boolean>>({});
 
   return (
     <section className="section events" id="events" data-theme="light" data-tone="linen" aria-labelledby="events-title">
@@ -43,9 +47,13 @@ export function Events() {
                 <Picture name={card.icon} alt="" sizes="56px" />
               </span>
               <h3 className="event-card__title">{card.title}</h3>
-              <ul className="event-card__tags" aria-label={`${card.title} occasions`}>
+              <ul
+                className={`event-card__tags ${open[card.title] ? 'is-open' : ''}`}
+                aria-label={`${card.title} occasions`}
+                id={`tags-${norm(card.title)}`}
+              >
                 {card.tags.map((t, j) => (
-                  <li key={t} style={{ '--j': j } as React.CSSProperties}>
+                  <li key={t} className={j >= MOBILE_PREVIEW ? 'event-card__extra' : undefined} style={{ '--j': j } as React.CSSProperties}>
                     <button
                       type="button"
                       className="tag"
@@ -62,6 +70,17 @@ export function Events() {
                   </li>
                 )}
               </ul>
+              {card.tags.length > MOBILE_PREVIEW && (
+                <button
+                  type="button"
+                  className="event-card__toggle"
+                  aria-expanded={!!open[card.title]}
+                  aria-controls={`tags-${norm(card.title)}`}
+                  onClick={() => setOpen((o) => ({ ...o, [card.title]: !o[card.title] }))}
+                >
+                  {open[card.title] ? 'Show less' : `Show all ${card.tags.length}`}
+                </button>
+              )}
             </div>
           </li>
         ))}

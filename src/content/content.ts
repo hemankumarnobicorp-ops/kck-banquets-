@@ -242,7 +242,7 @@ export const awards = {
 
 export const gallery = {
   eyebrow: 'Gallery',
-  heading: 'Gallery',
+  heading: 'KCK Caterers',
   accent: 'Every table tells a story. Here’s a glimpse of ours.',
   images: [
     { image: 'banquets-7', tag: 'Venue', title: 'Canopy of Lights', alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables' },

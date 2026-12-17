@@ -3906,3 +3906,84 @@ body::-webkit-scrollbar {
     font-size: 1.1875rem;
   }
 }
+
+/* ---------- Even spacing in the About, chef and intro copy ----------
+   One gap size everywhere: the space between two sentences is the same as between two paragraphs. */
+.lead-text .sentence + .sentence {
+  margin-top: 0.7em;
+}
+.lead-text + .lead-text {
+  margin-top: 0.7em;
+}
+@media (max-width: 767px) {
+  /* Phones: let each line run to the full width instead of breaking early to "balance" the lines. */
+  .sentence,
+  .lead-text,
+  .lead-text .sentence {
+    text-wrap: wrap;
+  }
+}
+
+/* ---------- Occasion tags on phones and tablets: first 4, then "Show all" ---------- */
+.event-card__toggle {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .event-card__tags:not(.is-open) .event-card__extra {
+    display: none;
+  }
+  .event-card__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border: 1px dashed rgb(var(--rgb-gold) / 0.85);
+    border-radius: 999px;
+    background: rgb(var(--rgb-wine-deep) / 0.55);
+    color: var(--gold);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .event-card__toggle::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.25s;
+  }
+  .event-card__toggle[aria-expanded='true']::after {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+  .event-card__toggle:focus-visible {
+    outline: 3px solid rgb(var(--rgb-gold) / 0.7);
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 767px) {
+  /* Phones: sentences flow on as one continuous paragraph (no new line after each full stop). */
+  .sentence {
+    display: inline;
+  }
+  .lead-text .sentence + .sentence,
+  .sentence + .sentence {
+    margin-top: 0;
+  }
+  .sentence + .sentence::before {
+    content: ' ';
+  }
+}
+@media (max-width: 767px) {
+  /* "A world of flavours" on a single line on phones (sized to the screen width). */
+  .cuisines .display-2 {
+    font-size: clamp(1.75rem, 8.6vw, 2.6rem);
+    white-space: nowrap;
+  }
+  .cuisines .display-2 .script-accent {
+    font-size: 0.86em; /* "within one KCK experience." also on one line */
+  }
+}
