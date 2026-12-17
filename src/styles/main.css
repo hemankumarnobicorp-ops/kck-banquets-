@@ -3996,3 +3996,51 @@ body::-webkit-scrollbar {
     content: none;
   }
 }
+
+/* ---------- Mobile only: About us & Meet our chef (15px, balanced & fully visible) ----------
+   Applies strictly to phone widths (<= 767px); tablet and desktop stay untouched. */
+@media (max-width: 767px) {
+  .about__copy {
+    text-align: center;
+    padding-inline: 0.25rem;
+  }
+  .about__copy .display-2,
+  .about--chef .about__copy .display-2 {
+    margin-bottom: 1rem;
+  }
+  .about__copy .lead-text,
+  .about--chef .lead-text {
+    max-width: 100%;
+    margin-inline: auto;
+    margin-top: 0;
+    font-size: 0.9375rem; /* 15px — crisp mobile reading size while tighter than 18px */
+    font-weight: 500;
+    line-height: 1.56;
+    letter-spacing: 0.004em;
+    text-align: center;
+    text-wrap: pretty;
+    color: var(--ink);
+  }
+  .about__copy .lead-text + .lead-text,
+  .about--chef .lead-text + .lead-text {
+    margin-top: 0.8rem;
+  }
+  .about__copy .sentence,
+  .about--chef .sentence {
+    display: inline;
+    text-wrap: pretty;
+  }
+  .about__copy .sentence + .sentence::before,
+  .about--chef .sentence + .sentence::before {
+    content: ' ';
+  }
+  .about__copy .sentence.sentence--new,
+  .about--chef .sentence.sentence--new {
+    display: block;
+    margin-top: 0.35em;
+  }
+  .about__copy .sentence.sentence--new::before,
+  .about--chef .sentence.sentence--new::before {
+    content: none;
+  }
+}
