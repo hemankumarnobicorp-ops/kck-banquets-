@@ -3869,3 +3869,40 @@ body::-webkit-scrollbar {
     transform-style: flat;
   }
 }
+
+/* ---------- Bigger reading text everywhere (second step) ----------
+   Phones only: paragraphs 18px, supporting text 16px, occasion buttons 14px. */
+@media (max-width: 767px) {
+  body {
+    font-size: 1.125rem; /* 18px */
+  }
+  .lead-text,
+  .about__copy .lead-text,
+  .about--chef .lead-text,
+  .events__intro,
+  .approach__intro,
+  .cuisines__body,
+  .faq-card__a,
+  .enquire__sub,
+  .hero__title-tail {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.7;
+  }
+  .glass-card__text,
+  .recognition__detail,
+  .footer__contact,
+  .footer__col address,
+  .footer__bottom p,
+  .footer__bottom a,
+  .field label,
+  .gallery-wall__hint {
+    font-size: 1rem; /* 16px */
+  }
+  .event-card__tags .tag {
+    font-size: 0.875rem; /* 14px */
+    min-height: 40px;
+  }
+  .faq-card__q {
+    font-size: 1.1875rem;
+  }
+}
