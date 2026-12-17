@@ -86,7 +86,7 @@ export const chef = {
   heading: 'Meet our chef Regi Mathew',
   paragraphs: [
     "Every culinary journey has a story. For Chef Regi Mathew, some of his earliest inspirations came from his Ammachi and the food he grew up around. Those memories stayed with him, shaping the way he sees food — not merely as something to cook, but as something that carries stories, traditions and a sense of home.",
-    "With over three decades in hospitality, Chef Regi has travelled through Kerala's homes and traditional kitchens, discovering recipes and stories passed down through generations. This curiosity shaped the food at Kappa Chakka Kandhari and continues through Chatti in New York. His work has also earned him the No. 1 spot on Food Superstars' list of India's Top 30 Chefs and the prestigious One Knife honour at The Best Chef Awards.",
+    "With over three decades in hospitality, Chef Regi has travelled through Kerala's homes and traditional kitchens, discovering recipes and stories passed down through generations. §This curiosity shaped the food at Kappa Chakka Kandhari and continues through Chatti in New York. His work has also earned him the No. 1 spot on Food Superstars' list of India's Top 30 Chefs and the prestigious One Knife honour at The Best Chef Awards.",
     "At KCK Caterers, Chef Regi Mathew's culinary philosophy is carried forward by a team he has personally trained, bringing the same respect for ingredients, flavours and traditions to every occasion. From understanding your preferences to shaping a menu around your celebration, we ensure every detail is thoughtfully considered. Whether you have a cuisine in mind or a menu of your own to imagine, our culinary vision helps bring it to your table.",
   ],
 

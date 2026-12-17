@@ -5,8 +5,8 @@ export function Sentences({ text }: { text: string }) {
   return (
     <>
       {sentences(text).map((line) => (
-        <span key={line} className="sentence">
-          {line}
+        <span key={line} className={line.startsWith('§') ? 'sentence sentence--new' : 'sentence'}>
+          {line.replace(/^§/, '')}
         </span>
       ))}
     </>

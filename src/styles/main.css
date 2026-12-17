@@ -3987,3 +3987,12 @@ body::-webkit-scrollbar {
     font-size: 0.86em; /* "within one KCK experience." also on one line */
   }
 }
+@media (max-width: 767px) {
+  /* a sentence marked in the copy with § starts on a fresh line */
+  .sentence.sentence--new {
+    display: block;
+  }
+  .sentence.sentence--new::before {
+    content: none;
+  }
+}

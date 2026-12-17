@@ -23,8 +23,8 @@ export function Chef() {
           {chef.paragraphs.map((p) => (
             <p key={p.slice(0, 20)} className="lead-text" data-reveal="para">
               {sentences(p).map((line) => (
-                <span key={line} className="sentence">
-                  {line}
+                <span key={line} className={line.startsWith('§') ? 'sentence sentence--new' : 'sentence'}>
+                  {line.replace(/^§/, '')}
                 </span>
               ))}
             </p>
