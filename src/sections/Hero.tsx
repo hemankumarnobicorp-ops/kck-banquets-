@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Pause, Play } from 'lucide-react';
 import { awards, hero } from '../content/content';
 import { useGsap } from '../lib/hooks';
-import { MQ, SplitText, gsap, prefersReducedMotion, scrollToHash } from '../lib/motion';
+import { MQ, SplitText, gsap, prefersReducedMotion } from '../lib/motion';
 import { MagneticButton } from '../components/MagneticButton';
 import { Marquee } from '../components/Marquee';
 import { Picture } from '../components/Picture';
@@ -186,18 +186,6 @@ export function Hero() {
           </MagneticButton>
         </div>
       </div>
-
-      <a
-        className="hero__scroll"
-        href="#about"
-        onClick={(e) => {
-          e.preventDefault();
-          scrollToHash('#about');
-        }}
-      >
-        <span>Scroll</span>
-        <i aria-hidden="true" />
-      </a>
 
       <div className="hero__strip">
         <Marquee duration={38} velocity={false} label="Awards and press recognition">

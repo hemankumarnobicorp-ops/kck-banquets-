@@ -45,7 +45,7 @@ export const nav = {
   right: [
     { label: 'Awards', href: '#awards' },
     { label: 'Gallery', href: '#gallery' },
-    { label: 'Enquire', href: '#enquire' },
+    { label: 'Contact Us', href: '#enquire' },
   ],
 };
 
@@ -54,12 +54,12 @@ export const hero = {
   headline: {
     lead: 'The best part of every celebration?',
     accent: 'The food.',
-    tail: 'Signature catering, bringing exceptional food and thoughtful hospitality to every occasion.',
+    tail: 'Signature catering, bringing exceptional cuisine and thoughtful hospitality to every occasion.',
   },
   plain:
-    'The best part of every celebration? The food. Signature catering, bringing exceptional food and thoughtful hospitality to every occasion.',
+    'The best part of every celebration? The food. Signature catering, bringing exceptional cuisine and thoughtful hospitality to every occasion.',
   primaryCta: { label: 'Plan your event', href: '#enquire' },
-  secondaryCta: { label: 'View our celebrations', href: '#gallery' },
+  secondaryCta: { label: 'The Highlights', href: '#gallery' },
 };
 
 export const about = {
@@ -68,7 +68,7 @@ export const about = {
   paragraphs: [
     "In Kerala, food is never just about what is served. It carries the memory of a home, the hands that prepare it and traditions passed down through generations. This is the world that inspired Kappa Chakka Kandhari — a journey to celebrate Kerala's food, one story and one recipe at a time.",
     'From our kitchens in Chennai and Bengaluru to Chatti in New York, our journey has taken Kerala\'s flavours to new places. The settings may change, but the thought remains the same: to let people discover the beauty of a cuisine that has so much to tell.',
-    'For over a decade, we have brought our love for food to celebrations through KCK Banquets. While Kerala remains close to our roots, our kitchens are ready to create much more. Be it Indian, Asian, Continental or a cuisine of your choice, we bring your preferences to the table with thoughtfully curated menus, shaped around your occasion and brought to life with care.',
+    'For over a decade, we have brought our love for cuisine to celebrations through KCK Banquets. While Kerala remains close to our roots, our kitchens are ready to create much more. Be it Indian, Asian, Continental or a cuisine of your choice, we bring your preferences to the table with thoughtfully curated menus, shaped around your occasion and brought to life with care.',
   ],
   // Mosaic of our food and spaces, cut from the client's collage. area = its place in the grid.
   mosaic: [
@@ -85,20 +85,19 @@ export const about = {
 export const chef = {
   heading: 'Meet our chef Regi Mathew',
   paragraphs: [
-    'Every culinary journey has a story. For Chef Regi Mathew, some of his earliest inspirations came from his Ammachi and the food he grew up around. Those memories stayed with him, shaping the way he sees food — not merely as something to cook, but as something that carries stories, traditions and a sense of home.',
-    "With over three decades in hospitality, Chef Regi has travelled through Kerala's homes and traditional kitchens, discovering recipes and stories passed down through generations. This curiosity shaped the food at Kappa Chakka Kandhari and continues through Chatti in New York.",
-    'At KCK Caterers, Chef Regi brings his experience and culinary perspective to every occasion. From understanding your preferences to shaping a menu around your celebration, he ensures every detail is thoughtfully considered. Whether you have a cuisine in mind or a menu of your own to imagine, his culinary vision helps bring it to your table.',
+    "Every culinary journey has a story. For Chef Regi Mathew, some of his earliest inspirations came from his Ammachi and the food he grew up around. Those memories stayed with him, shaping the way he sees food — not merely as something to cook, but as something that carries stories, traditions and a sense of home.",
+    "With over three decades in hospitality, Chef Regi has travelled through Kerala's homes and traditional kitchens, discovering recipes and stories passed down through generations. This curiosity shaped the food at Kappa Chakka Kandhari and continues through Chatti in New York. His work has also earned him the No. 1 spot on Food Superstars' list of India's Top 30 Chefs and the prestigious One Knife honour at The Best Chef Awards.",
+    "At KCK Caterers, Chef Regi Mathew's culinary philosophy is carried forward by a team he has personally trained, bringing the same respect for ingredients, flavours and traditions to every occasion. From understanding your preferences to shaping a menu around your celebration, we ensure every detail is thoughtfully considered. Whether you have a cuisine in mind or a menu of your own to imagine, our culinary vision helps bring it to your table.",
   ],
+
   imageAlt: 'Chef Regi Mathew standing beside a long banquet table set beneath the trees',
 };
 
 // Phrases from the approved copy. Words with filled: true render in solid gold.
 export const marquee = {
   // Top row: the cuisines we serve. Bottom row: the three kinds of occasion we cater.
-  rowA: [
-    { text: 'Kerala', filled: true }, { text: 'Indian' }, { text: 'South Indian', filled: true },
-    { text: 'Continental' }, { text: 'Pan-Asian', filled: true },
-  ],
+  rowA: [{ text: 'Indian', filled: true }, { text: 'Pan-Asian' }, { text: 'Continental', filled: true }],
+
   rowB: [
     { text: 'Wedding Caterers' }, { text: 'Corporate Events', filled: true },
     { text: 'Family Occasions' },
@@ -110,25 +109,24 @@ export type ServiceGroup = { group: string; options: string[] };
 export const events = {
   eyebrow: 'Occasions',
   heading: 'Every reason to get together.',
-  intro: 'From personal milestones to large-scale corporate gatherings, we make every occasion worth celebrating.',
-  closing: 'One team. Every occasion. A feast to remember.',
+  intro: 'From personal milestone celebrations to large corporate gatherings, we make every occasion worth celebrating.',
   cards: [
     {
-      title: 'Weddings & Celebrations',
+      title: 'Wedding Caterers',
       icon: 'bridal-showers',
       image: 'banquets-post-6',
       alt: 'A floral wedding aisle lined with marigolds and greenery leading to a decorated stage',
-      tags: ['Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Wedding', 'Wedding Receptions', 'Destination Weddings', 'Anniversary Celebrations'],
+      tags: ['Engagement Ceremony', 'Haldi', 'Mehendi', 'Sangeet', 'Wedding Feast', 'Reception', 'Destination Weddings', 'Anniversary Celebrations'],
     },
     {
-      title: 'Corporate & Business Events',
+      title: 'Corporate Events',
       icon: 'corporate-parties',
       image: 'banquets-7',
       alt: 'A banquet hall under a canopy of string lights with a chandelier and round tables',
-      tags: ['IT Events', 'Corporate Meetings', 'Conferences', 'Seminars', 'Product Launches', 'Annual Day Celebrations', 'Office Inaugurations', 'Employee Gatherings', 'Client Meetings & Dinners', 'Networking Events', 'Corporate Parties'],
+      tags: ['IT Events', 'Corporate Meetings', 'Conferences', 'Seminars', 'Product Launches', 'Annual General Meeting', 'Office Inaugurations', 'Office Party', 'Client Meetings & Dinners', 'Networking Events', 'Corporate Parties'],
     },
     {
-      title: 'Family & Personal Occasions',
+      title: 'Family Occasions',
       icon: 'housewarming-parties',
       image: 'banquets-post-5',
       alt: 'Brass lamps, rose petals and fanned palm-leaf decorations set out for a celebration',
@@ -142,8 +140,8 @@ export const serviceGroups: ServiceGroup[] = events.cards.map((c) => ({ group: c
 
 export const cuisines = {
   eyebrow: 'Cuisines',
-  heading: 'A world of flavours.',
-  accent: 'One KCK experience.',
+  heading: 'A world of flavours',
+  accent: 'within one KCK experience.',
   body: 'From the soulful flavours of Kerala to a wide range of culinary traditions, our menus are thoughtfully curated to suit your occasion, preferences and guests.',
   list: ['Kerala', 'Indian', 'South Indian', 'Continental', 'Pan-Asian'],
 };
@@ -153,49 +151,56 @@ export const approach = {
   eyebrow: 'Our services',
   heading: 'More than just catering.',
   intro:
-    'Every celebration deserves more than a meal. We bring the food, presentation and service together to create a complete dining experience.',
+    'Every celebration deserves more than a meal. We bring the cuisine, presentation and service together to create a complete dining experience.',
   steps: [
     {
-      title: 'Live Food Buffets',
+      title: 'Buffets',
       body: 'Beautifully presented spreads designed around your occasion.',
       icon: 'buffet',
-      image: 'banquets-2',
-      imageAlt: 'A buffet counter laid with rows of serving bowls and brass vessels',
+      image: 'svc-buffet',
+      imageAlt: 'A buffet counter of covered chafing dishes with Indian curries under warm lights',
     },
     {
       title: 'Table Styling & Décor',
       body: 'Tables dressed to suit the look and feel of your celebration.',
       icon: 'decor',
-      image: 'banquet-post-4',
-      imageAlt: 'A banquet hall with long tables, marigold garlands and yellow table runners',
+      image: 'svc-decor',
+      imageAlt: 'A reception table dressed with gold candlesticks, white flowers and glassware',
     },
     {
-      title: 'Live Cooking Stations',
+      title: 'Live Counter',
       body: 'Freshly prepared experiences that bring the excitement to your event.',
       icon: 'live',
-      image: 'step-live',
-      imageAlt: 'Chefs cooking over a flaming pan at a live food counter',
+      image: 'svc-live',
+      imageAlt: 'A chef tossing a flaming pan at a live counter',
     },
     {
-      title: 'Welcome Drinks & Beverage Counters',
+      title: 'Welcome Drink & Bar Counters',
       body: 'Refreshing drinks to greet your guests and keep them going.',
       icon: 'drinks',
-      image: 'step-drinks',
-      imageAlt: 'A server carrying a tray of welcome drinks',
+      image: 'svc-drinks',
+      imageAlt: 'An assortment of welcome drinks and mocktails on a marble counter',
     },
     {
-      title: 'Dessert & Sweet Counters',
+      title: 'Desserts & Sweet Stations',
       body: 'A sweet finish to every feast.',
       icon: 'desserts',
-      image: 'step-desserts',
-      imageAlt: 'A dessert counter with sweets arranged in glass bowls',
+      image: 'svc-desserts',
+      imageAlt: 'Indian sweets on brass stands with marigolds',
     },
     {
       title: 'Curated Dining Experiences',
       body: 'A team that takes care of the dining experience from start to finish.',
       icon: 'service',
-      image: 'step-service',
-      imageAlt: 'A waiter in a tuxedo carrying a serving tray',
+      image: 'svc-service',
+      imageAlt: 'A server in white gloves setting a reception table'
+    },
+    {
+      title: 'Add-on Dining & Venue Setup',
+      body: 'Extra dining touches and a venue set up to suit your celebration.',
+      icon: 'venue',
+      image: 'step-venue',
+      imageAlt: 'A banquet hall dressed with flowers, chandeliers and long dining tables',
     },
   ],
 };
@@ -205,6 +210,8 @@ export const awards = {
   heading: 'Awards & Accolades',
   photos: [
     { image: 'award-5', alt: 'A Kappa Chakka Kandhari founder holding an award against a red backdrop' },
+    { image: 'award-6', alt: 'Receiving the Tatler Best 2026 plaque on stage' },
+    { image: 'award-7', alt: 'Holding the Culinary Culture Ultimate 2026 award on stage' },
     { image: 'award-1', alt: 'The KCK team receiving a Hospitality Horizon Epicurean award on stage' },
     { image: 'award-2', alt: 'The Kappa Chakka Kandhari kitchen team celebrating with their awards' },
     { image: 'award-3', alt: 'A Best Chef award plaque held up to the camera' },
@@ -221,11 +228,12 @@ export const awards = {
   ],
   /** The running award cards: organiser logo (in /images/awards) or, without one, the organiser's name. */
   list: [
-    { org: 'Condé Nast Traveller', logo: 'conde-nast-traveler', title: 'Top Restaurant Awards', detail: 'No. 31 in 2025 · No. 44 in 2024 · No. 22 in 2023 · No. 23 in 2019' },
-    { org: 'Culinary Culture', logo: 'culinary-culture', title: 'Ultimate Restaurant Ratings 2024 & 2025', detail: 'KCK Chennai: 4 Stars · KCK Bangalore: 3 Stars' },
+    { org: 'Condé Nast Traveller', logo: 'conde-nast-traveler', title: 'Top Restaurant Awards', detail: 'Top 50 in India: 2019, 2023, 2024, 2025 and 2026' },
+    { org: 'Tatler', logo: 'tatler', title: 'Tatler Best 2026', detail: '' },
+    { org: 'Culinary Culture', logo: 'culinary-culture', title: 'Ultimate Restaurant Ratings 2024, 2025 & 2026', detail: 'KCK Chennai · KCK Bangalore' },
     { org: 'NDTV Food', logo: 'ndtv', title: 'NDTV Food Awards', detail: '2025' },
-    { org: 'Veeba Food', logo: 'veeba', title: 'Food Restaurant Awards 2025', detail: 'Standalone Restaurant #11, KCK Chennai' },
-    { org: 'Hospitality Horizon', logo: 'hospitality-horizon', title: 'Epicurean Restaurant Ratings', detail: 'Chennai: 3 Stars, 2025' },
+    { org: 'Veeba Food', logo: 'veeba', title: 'Food Restaurant Awards 2025', detail: 'Among the top 20 standalone restaurants, KCK Chennai' },
+    { org: 'Hospitality Horizon', logo: 'hospitality-horizon', title: 'Epicurean Restaurant Ratings', detail: 'Chennai, 2025' },
     { org: 'Times Food & Nightlife Awards', logo: 'times-food-awards', title: 'Best Kerala, Casual Dining', detail: '2020 · 2021 · 2022' },
     { org: 'Restaurant India Awards', logo: 'restaurant-india-awards', title: 'Best Chef-Led Restaurant of the Year', detail: 'KCK Chennai, 2022' },
     { org: 'Living Foodz', logo: 'living-foodz', title: 'Epicurean Guild Awards', detail: 'KCK Chennai, part of The Oyster Club, 2019' },

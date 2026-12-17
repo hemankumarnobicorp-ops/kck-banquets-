@@ -1,11 +1,11 @@
 import { Sentences } from '../components/Sentences';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CakeSlice, ChevronLeft, ChevronRight, ConciergeBell, Flame, Flower2, GlassWater, UtensilsCrossed } from 'lucide-react';
+import { Armchair, CakeSlice, ChevronLeft, ChevronRight, ConciergeBell, Flame, Flower2, GlassWater, UtensilsCrossed } from 'lucide-react';
 import { approach } from '../content/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { Picture } from '../components/Picture';
 
-const icons = { live: Flame, buffet: UtensilsCrossed, decor: Flower2, drinks: GlassWater, desserts: CakeSlice, service: ConciergeBell };
+const icons = { live: Flame, buffet: UtensilsCrossed, decor: Flower2, drinks: GlassWater, desserts: CakeSlice, service: ConciergeBell, venue: Armchair };
 
 /*
  * "More than just catering": the services as a curved glass carousel: frosted cards stand around the inside of a

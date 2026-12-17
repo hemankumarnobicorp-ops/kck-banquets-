@@ -30,9 +30,6 @@ export function Events() {
         <p className="events__intro" data-reveal="para">
           <Sentences text={events.intro} />
         </p>
-        <p className="events__hint" data-reveal="fade">
-          Choose an occasion to start an enquiry for it.
-        </p>
       </div>
       <ul className="events__grid" data-reveal="stagger">
         {events.cards.map((card) => (
@@ -69,9 +66,6 @@ export function Events() {
           </li>
         ))}
       </ul>
-      <p className="events__closing" data-reveal="fade">
-        {events.closing}
-      </p>
     </section>
   );
 }

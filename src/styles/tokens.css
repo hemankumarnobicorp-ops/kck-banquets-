@@ -13,7 +13,7 @@
   --wine: #5a1424; /* burgundy: dark bands and surfaces (11.4:1 with ivory) */
   --wine-soft: #74203a; /* lighter burgundy for gradients and raised panels */
   --ivory: #f4ebdc; /* text on burgundy */
-  --ivory-muted: #dcc6bc; /* secondary text on burgundy (8.2:1) */
+  --ivory-muted: #efe0d6; /* secondary text on burgundy (10:1) */
   --gold: #dabd84; /* champagne on burgundy: hairlines, numbers, sparkles (7.4:1) */
   --gold-soft: #bb9c62; /* outlined strokes, muted ornaments */
   --gold-ornament: #a3833f; /* gold line art drawn on ivory */
@@ -62,7 +62,7 @@
   --radius-media: 6px; /* photo boxes: clean rectangles, barely softened */
 
   --ink: #2a1d20; /* body text on ivory: warm near-black (11–14:1) */
-  --ink-muted: #5a4848; /* secondary text on ivory (5.8–7.5:1) */
+  --ink-muted: #3f2f31; /* secondary text on ivory (10:1 or better) */
   --line-dark: rgb(var(--rgb-gold) / 0.32);
   --line-light: rgb(111 85 36 / 0.24);
 

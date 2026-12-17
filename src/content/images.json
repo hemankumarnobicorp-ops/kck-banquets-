@@ -163,6 +163,35 @@
       "jpg"
     ]
   },
+  "award-6": {
+    "width": 1024,
+    "height": 1280,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "award-7": {
+    "width": 816,
+    "height": 1600,
+    "kind": "photo",
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
   "banquet-hero": {
     "width": 1366,
     "height": 768,
@@ -554,51 +583,6 @@
       "jpg"
     ]
   },
-  "step-desserts": {
-    "width": 2000,
-    "height": 1333,
-    "kind": "photo",
-    "widths": [
-      480,
-      800,
-      1200
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ]
-  },
-  "step-drinks": {
-    "width": 2000,
-    "height": 1333,
-    "kind": "photo",
-    "widths": [
-      480,
-      800,
-      1200
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ]
-  },
-  "step-live": {
-    "width": 1600,
-    "height": 1067,
-    "kind": "photo",
-    "widths": [
-      480,
-      800,
-      1200
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ]
-  },
   "step-menu": {
     "width": 1600,
     "height": 1067,
@@ -614,9 +598,99 @@
       "jpg"
     ]
   },
-  "step-service": {
-    "width": 1600,
-    "height": 1067,
+  "step-venue": {
+    "width": 1400,
+    "height": 787,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-buffet": {
+    "width": 1400,
+    "height": 933,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-decor": {
+    "width": 1400,
+    "height": 2489,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-desserts": {
+    "width": 1400,
+    "height": 933,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-drinks": {
+    "width": 1400,
+    "height": 933,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-live": {
+    "width": 1400,
+    "height": 2100,
+    "kind": "photo",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ]
+  },
+  "svc-service": {
+    "width": 1400,
+    "height": 2100,
     "kind": "photo",
     "widths": [
       480,

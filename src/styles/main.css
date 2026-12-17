@@ -985,13 +985,6 @@ html.motion-ok main > .hero {
   left: -6px;
   bottom: 14%;
 }
-.about__copy .lead-text:first-of-type {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-  font-weight: 350;
-  line-height: 1.42;
-  color: var(--ink);
-}
 .about__quote-wrap {
   margin-top: clamp(4.5rem, 10vw, 9rem);
 }
@@ -2881,7 +2874,7 @@ html.intro-on .medallion__logo {
    Cormorant Garamond for headlines (italic for the gold accents), Marcellus for the menu, labels and
    buttons, Jost for reading text. This block sets their voice over the layout rules above. */
 body {
-  font-weight: 350;
+  font-weight: 450; /* medium-light: sturdier than the old 350 hairline weight, easier to read everywhere */
   letter-spacing: 0.005em;
 }
 .display-2,
@@ -2891,7 +2884,6 @@ body {
 .menu__links a,
 .wordmark,
 .about__quote blockquote p,
-.about__copy .lead-text:first-of-type,
 .when__text,
 .glass-card__title,
 .faq-card__q,
@@ -2921,7 +2913,6 @@ body {
   font-weight: 450;
   letter-spacing: 0.01em;
 }
-.about__copy .lead-text:first-of-type,
 .when__text {
   font-weight: 500;
 }
@@ -3224,11 +3215,11 @@ label {
   margin: 1.1rem auto 0;
   font-family: var(--font-body);
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
   font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
   line-height: 1.55;
   letter-spacing: 0.01em;
-  color: rgb(var(--rgb-ivory) / 0.9);
+  color: var(--ivory);
   text-wrap: balance;
 }
 .hero__title-tail strong {
@@ -3330,6 +3321,7 @@ label {
 .recognition__logo--hospitality-horizon { max-width: 62%; max-height: 3rem; }
 .recognition__logo--restaurant-india-awards { max-width: 60%; max-height: 3.4rem; }
 .recognition__logo--living-foodz { max-height: 4.2rem; }
+.recognition__logo--tatler { max-width: 46%; max-height: 4.4rem; }
 
 /* ---------- Cuisines: the list as a centred run of names ---------- */
 .cuisines__list {
@@ -3669,10 +3661,6 @@ body {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
   line-height: 1.6;
 }
-.about__copy .lead-text:first-of-type {
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-  line-height: 1.4;
-}
 
 /* Even line breaks: no single word left alone on the last line, and sentence lines of similar length. */
 p,
@@ -3689,4 +3677,50 @@ blockquote {
 .about--chef .lead-text {
   max-width: 54ch;
   margin-inline: auto;
+}
+
+/* No visible page scrollbar; scrolling (wheel, trackpad, touch, keys) still works, and the gold
+   progress line at the top shows how far down the page you are. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* About and chef copy: every paragraph in the same font, size, weight and colour. */
+.about__copy .lead-text,
+.about--chef .lead-text {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--ink); /* the darkest body ink, for better contrast */
+}
+
+/* Readability pass: small supporting text a step heavier, and fully opaque. */
+.glass-card__text,
+.recognition__detail,
+.events__hint,
+.field__optional,
+.form__required,
+.footer__contact,
+.footer__bottom p,
+.footer__bottom a,
+.gtile__tag,
+.gallery-wall__hint {
+  font-weight: 500;
+}
+.faq-card__a,
+.approach__intro,
+.events__intro,
+.cuisines__body,
+.enquire__sub {
+  font-weight: 500;
+  color: var(--ink);
 }
