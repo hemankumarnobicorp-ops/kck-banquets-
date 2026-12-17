@@ -31,7 +31,7 @@ export const site = {
   whatsapp: 'https://wa.me/919600641010?text=' + encodeURIComponent('Hello KCK Caterers, I would like to plan an event.'),
   email: 'events@kappachakkakandhari.com',
   socials: [
-    { label: 'Instagram', href: 'https://www.instagram.com/kckbanquets', icon: 'instagram' as const },
+    { label: 'Instagram', href: 'https://www.instagram.com/kck_caterers/', icon: 'instagram' as const },
     // TODO: the current site shows Facebook and a third social icon linked to "#". Add real URLs here to show them.
   ],
 };
